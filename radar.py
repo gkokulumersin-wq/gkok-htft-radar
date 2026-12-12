@@ -21,6 +21,7 @@ TELEGRAM_ACTIVE = bool(TOKEN and HEDEFLER)
 PI_DIGITS_COUNT = 50000
 HISTORY_FILE = "gkok_odds_memory_v5.json"
 CSV_LOG_FILE = "gkok_performance_log.csv"
+README_FILE = "README.md"
 
 TR_TZ = timezone(timedelta(hours=3))
 
@@ -306,7 +307,7 @@ def settle_pending_matches(memory: dict, now: datetime):
                     )
 
 # ==============================================================================
-# 6. KALICI HAFIZA, CSV EXPORT & TELEGRAM ÖZET FORMATLAYICI
+# 6. KALICI HAFIZA, CSV EXPORT & TAM TABLO PANO OLUŞTURUCU
 # ==============================================================================
 def load_memory():
     if os.path.exists(HISTORY_FILE):
@@ -317,7 +318,38 @@ def load_memory():
             return {}
     return {}
 
-def save_memory_and_csv(mem: dict):
+def build_full_board_text(masa1_pi, masa2_core, masa3_pool, sc, now, active_count) -> str:
+    out = []
+    out.append("=" * 144)
+    out.append(f"🛰️  GKOK OTONOM İDDAA HT/FT RADARI (CANLI PANO)  |  {now.strftime('%d.%m.%Y %H:%M:%S')}  |  Aktif İY/MS: {active_count} Maç")
+    out.append("=" * 144)
+
+    out.append("\n🔑 MASADA 1: π-ASAL KİLİT (A+ ÖNCELİK — ANA YÖN: 1/2)")
+    out.append("-" * 144)
+    for s in sorted(masa1_pi, key=lambda x: x["mins_left"] if x["mins_left"] > 0 else 99999):
+        out.append(f"{s['title']:<28} | {s['time']:<11} | {s['grade']:<13} | Yön:{s['direction']:<9} | 1/2:{s['o12']:>5.2f} 2/1:{s['o21']:>5.2f} | k_π:{s['k_pi']:<5} | {s['drift']:<32} | {s['status']}")
+
+    out.append("\n⚡ MASADA 2: ASİMETRİK TAVAN ÇEKİRDEĞİ (A & B+ ÖNCELİK — ANA YÖN: 2/1)")
+    out.append("-" * 144)
+    for s in sorted(masa2_core, key=lambda x: x["mins_left"] if x["mins_left"] > 0 else 99999):
+        out.append(f"{s['title']:<28} | {s['time']:<11} | {s['grade']:<13} | Yön:{s['direction']:<9} | 1/2:{s['o12']:>5.2f} 2/1:{s['o21']:>5.2f} | k_π:{s['k_pi']:<5} | {s['drift']:<32} | {s['status']}")
+
+    out.append("\n📋 MASADA 3: İKİNCİL HAVUZ (B ÖNCELİK — ANA YÖN: 2/1)")
+    out.append("-" * 144)
+    for s in sorted(masa3_pool, key=lambda x: x["mins_left"] if x["mins_left"] > 0 else 99999):
+        out.append(f"{s['title']:<28} | {s['time']:<11} | {s['grade']:<13} | Yön:{s['direction']:<9} | 1/2:{s['o12']:>5.2f} 2/1:{s['o21']:>5.2f} | k_π:{s['k_pi']:<5} | {s['drift']:<32} | {s['status']}")
+
+    out.append("\n📊 CANLI PERFORMANS KARNESİ (OTOMATİK SKOR & ROI TAKİBİ — Kayıt: gkok_performance_log.csv)")
+    out.append("-" * 144)
+    for label, key in [("MASADA 1 (A+ π-Asal)", "MASA1_PI"), ("MASADA 2 (A/B+ Tavan)", "MASA2_CORE"), ("MASADA 3 (B Havuz)", "MASA3_POOL")]:
+        st = sc[key]
+        wr = (st["won"] / st["settled"] * 100) if st["settled"] > 0 else 0.0
+        roi = (st["pnl"] / st["settled"] * 100) if st["settled"] > 0 else 0.0
+        out.append(f"   {label:<24} | Kayıtlı: {st['total']:<3} | Biten: {st['settled']:<3} | İsabet: {st['won']:<3} | Başarı: %{wr:>5.1f} | Net Kâr: {st['pnl']:>+7.2f} br | ROI: %{roi:>+6.1f}")
+    out.append("=" * 144)
+    return "\n".join(out)
+
+def save_all_outputs(mem: dict, board_text: str):
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
         json.dump(mem, f, ensure_ascii=False, indent=2)
 
@@ -345,9 +377,19 @@ def save_memory_and_csv(mem: dict):
                 r.get("pnl", 0.0)
             ])
 
+    # GitHub Repo Ana Sayfası Canlı Panosu (README.md)
+    md_content = (
+        "# 🛰️ GKOK HT/FT Otonom Radar Panosu\n\n"
+        "Aşağıdaki tablo her taramada otomatik güncellenir. Anlık yenilemek için **Actions → GKOK HT/FT Autonomous Radar → Run workflow** butonunu kullanabilirsiniz.\n\n"
+        "```text\n"
+        f"{board_text}\n"
+        "```\n"
+    )
+    with open(README_FILE, "w", encoding="utf-8") as f:
+        f.write(md_content)
+
 def send_telegram(msg: str):
     if not TELEGRAM_ACTIVE:
-        print("Telegram Secrets tanimli degil, bildirim atlandi.")
         return
     url = f"https://api.telegram.org/bot{TOKEN}/sendMessage"
     for chat_id in HEDEFLER:
@@ -426,16 +468,17 @@ def run_once():
 
     matches = fetch_nesine_htft_bulletin()
     if matches is None:
-        save_memory_and_csv(memory)
         print("Nesine bulteni alinamadi, mevcut hafiza korundu.")
         return
 
-    masa1_pi, masa2_core = [], []
+    masa1_pi, masa2_core, masa3_pool = [], [], []
+    active_count = 0
     should_send_digest = is_brand_new
 
     for m in matches:
         if m["kickoff"] and m["kickoff"] <= now:
             continue
+        active_count += 1
 
         odds = m["odds"]
         odd_11, odd_12, odd_21, odd_22 = odds[0], odds[2], odds[6], odds[8]
@@ -507,6 +550,8 @@ def run_once():
                 masa1_pi.append(item)
             elif rec["mesa"] == "MASA2_CORE":
                 masa2_core.append(item)
+            else:
+                masa3_pool.append(item)
 
             if rec["mesa"] in ("MASA1_PI", "MASA2_CORE"):
                 if not rec.get("notified") and is_valid:
@@ -522,9 +567,10 @@ def run_once():
     if should_send_digest and (masa1_pi or masa2_core):
         send_telegram(build_telegram_digest(masa1_pi, masa2_core, now))
 
-    save_memory_and_csv(memory)
     sc = compute_scorecard(memory)
-    print(f"[{now.strftime('%d.%m.%Y %H:%M:%S')}] Tarama tamamlandi | MASA1: {len(masa1_pi)} | MASA2: {len(masa2_core)} | M1 Kar: {sc['MASA1_PI']['pnl']:+.2f} | M2 Kar: {sc['MASA2_CORE']['pnl']:+.2f}")
+    board_text = build_full_board_text(masa1_pi, masa2_core, masa3_pool, sc, now, active_count)
+    print(board_text)
+    save_all_outputs(memory, board_text)
 
 if __name__ == "__main__":
     run_once()
