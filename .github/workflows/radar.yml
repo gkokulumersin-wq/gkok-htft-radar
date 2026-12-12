@@ -39,7 +39,7 @@ jobs:
           git config user.name "GKOK-Radar-Bot"
           git config user.email "bot@users.noreply.github.com"
           if [ -f gkok_performance_log.csv ]; then
-            git add gkok_odds_memory_v5.json gkok_performance_log.csv
+            git add gkok_odds_memory_v5.json gkok_performance_log.csv README.md
             if ! git diff --staged --quiet; then
               git commit -m "Otomatik radar ve karne guncellemesi"
               git pull --rebase
