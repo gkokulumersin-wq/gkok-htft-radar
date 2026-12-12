@@ -4,7 +4,7 @@ Aşağıdaki tablo her taramada otomatik güncellenir. Anlık yenilemek için **
 
 ```text
 ================================================================================================================================================
-🛰️  GKOK OTONOM İDDAA HT/FT RADARI (CANLI PANO)  |  12.12.2026 13:47:15  |  Aktif İY/MS: 230 Maç
+🛰️  GKOK OTONOM İDDAA HT/FT RADARI (CANLI PANO)  |  12.12.2026 14:25:40  |  Aktif İY/MS: 230 Maç
 ================================================================================================================================================
 
 🔑 MASADA 1: π-ASAL KİLİT (A+ ÖNCELİK — ANA YÖN: 1/2)
@@ -39,7 +39,7 @@ Weiss Essen - Duisburg       | 12.12 16:00 | B  (HAVUZ)    | Yön:2/1       | 1/
 Saarbrucken - Würzburg       | 12.12 16:00 | B  (HAVUZ)    | Yön:2/1       | 1/2:34.50 2/1:19.70 | k_π:7958  | 🔒 SABİT                          | ✅ AKTİF
 W. Wiesbaden - Stuttgart II  | 12.12 16:00 | B  (HAVUZ)    | Yön:2/1       | 1/2:34.00 2/1:19.55 | k_π:7958  | 🔒 SABİT                          | ✅ AKTİF
 Ballymena Utd - Limavady Utd | 12.12 18:00 | B  (HAVUZ)    | Yön:2/1       | 1/2:34.50 2/1:20.15 | k_π:7958  | 🔒 SABİT                          | ✅ AKTİF
-Fleetwood - Swindon Town     | 12.12 18:00 | B  (HAVUZ)    | Yön:2/1       | 1/2:34.50 2/1:21.85 | k_π:2369  | 📊 1/2:34.5->34.5 | 2/1:21.45->21.85 | ✅ AKTİF
+Fleetwood - Swindon Town     | 12.12 18:00 | B  (HAVUZ)    | Yön:2/1       | 1/2:34.50 2/1:22.30 | k_π:2369  | 📊 1/2:34.5->34.5 | 2/1:21.45->22.3 | ⚠️ İMZA BOZULDU (PAS)
 Oxford - Blackpool           | 12.12 18:00 | B  (HAVUZ)    | Yön:2/1       | 1/2:34.50 2/1:19.90 | k_π:7958  | 🔒 SABİT                          | ✅ AKTİF
 Doncaster - Bromley          | 12.12 18:00 | B  (HAVUZ)    | Yön:2/1       | 1/2:34.50 2/1:20.25 | k_π:7958  | 📊 1/2:34.5->34.5 | 2/1:20.5->20.25 | ⚠️ İMZA BOZULDU (PAS)
 Utrecht - F. Sittard         | 12.12 18:30 | B  (HAVUZ)    | Yön:2/1       | 1/2:34.50 2/1:20.60 | k_π:90    | 🔒 SABİT                          | ✅ AKTİF
