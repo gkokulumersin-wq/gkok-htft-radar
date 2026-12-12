@@ -331,12 +331,12 @@
     "kickoff_ts": 1797138000.0,
     "init_12": 23.15,
     "init_21": 34.5,
-    "last_12": 23.15,
+    "last_12": 23.6,
     "last_21": 34.5,
     "k_pi": 5209,
     "notified": true,
     "closing_notified": false,
-    "pas_notified": false,
+    "pas_notified": true,
     "settled": false
   },
   "3374799": {
@@ -472,7 +472,7 @@
     "init_12": 34.5,
     "init_21": 19.1,
     "last_12": 34.5,
-    "last_21": 19.5,
+    "last_21": 19.7,
     "k_pi": 5307,
     "notified": true,
     "closing_notified": true,
@@ -771,12 +771,12 @@
     "kickoff_ts": 1797094800.0,
     "init_12": 27.0,
     "init_21": 29.0,
-    "last_12": 27.0,
+    "last_12": 27.5,
     "last_21": 29.0,
     "k_pi": 24049,
     "notified": true,
     "closing_notified": false,
-    "pas_notified": false,
+    "pas_notified": true,
     "settled": false
   }
 }

@@ -4,19 +4,16 @@ Aşağıdaki tablo her taramada otomatik güncellenir. Anlık yenilemek için **
 
 ```text
 ================================================================================================================================================
-🛰️  GKOK OTONOM İDDAA HT/FT RADARI (CANLI PANO)  |  12.12.2026 17:50:12  |  Aktif İY/MS: 189 Maç
+🛰️  GKOK OTONOM İDDAA HT/FT RADARI (CANLI PANO)  |  12.12.2026 18:11:47  |  Aktif İY/MS: 147 Maç
 ================================================================================================================================================
 
 🔑 MASADA 1: π-ASAL KİLİT (A+ ÖNCELİK — ANA YÖN: 1/2)
 ------------------------------------------------------------------------------------------------------------------------------------------------
-Ipswich Town - Newcastle Utd | ⏰ 9 dk!     | A+ (ÇEKİRDEK) | Yön:1/2       | 1/2:23.15 2/1:34.50 | k_π:5209  | 🔒 SABİT                          | ✅ AKTİF
-Carrick Rangers - Dungannon  | ⏰ 9 dk!     | A+ (ASAL)     | Yön:1/2       | 1/2:28.50 2/1:21.05 | k_π:7837  | 📊 1/2:27.0->28.5 | 2/1:21.45->21.05 | ⚠️ İMZA BOZULDU (PAS)
-Notts County - Plymouth      | ⏰ 9 dk!     | A+ (ASAL)     | Yön:1/2       | 1/2:29.50 2/1:27.50 | k_π:1438  | 📊 1/2:29.0->29.5 | 2/1:27.0->27.5 | ⚠️ İMZA BOZULDU (PAS)
 AC Cesena - US Palermo       | 12.12 19:15 | A+ (ÇEKİRDEK) | Yön:1/2       | 1/2:23.15 2/1:32.00 | k_π:1684  | 📊 1/2:23.15->23.15 | 2/1:34.5->32.0 | ⚠️ İMZA BOZULDU (PAS)
-Lecce - Sassuolo             | 12.12 20:00 | A+ (ASAL)     | Yön:1/2       | 1/2:27.00 2/1:29.00 | k_π:24049 | 🔒 SABİT                          | ✅ AKTİF
+Lecce - Sassuolo             | 12.12 20:00 | A+ (ASAL)     | Yön:1/2       | 1/2:27.50 2/1:29.00 | k_π:332   | 📊 1/2:27.0->27.5 | 2/1:29.0->29.0 | ⚠️ İMZA BOZULDU (PAS)
 Slask Wroclaw - Gornik Zabrze | 12.12 22:15 | A+ (ÇEKİRDEK) | Yön:1/2       | 1/2:23.15 2/1:34.50 | k_π:5209  | 🔒 SABİT                          | ✅ AKTİF
 Angers - Strasbourg          | 12.12 22:45 | A+ (ÇEKİRDEK) | Yön:1/2       | 1/2:22.70 2/1:34.50 | k_π:5209  | 🔒 SABİT                          | ✅ AKTİF
-Fagiano - Kashiwa            | 13.12 08:00 | A+ (ÇEKİRDEK) | Yön:1/2       | 1/2:23.15 2/1:34.50 | k_π:5209  | 🔒 SABİT                          | ✅ AKTİF
+Fagiano - Kashiwa            | 13.12 08:00 | A+ (ÇEKİRDEK) | Yön:1/2       | 1/2:23.60 2/1:34.50 | k_π:3158  | 📊 1/2:23.15->23.6 | 2/1:34.5->34.5 | ⚠️ İMZA BOZULDU (PAS)
 Boluspor - İstanbulspor      | 13.12 13:30 | A+ (ÇEKİRDEK) | Yön:1/2       | 1/2:23.15 2/1:34.50 | k_π:5209  | 🔒 SABİT                          | ✅ AKTİF
 Lazio - AS Roma              | 13.12 14:30 | A+ (ASAL)     | Yön:1/2       | 1/2:21.85 2/1:30.00 | k_π:823   | 🔒 SABİT                          | ✅ AKTİF
 Rizespor - Başakşehir        | 13.12 16:00 | A+ (ÇEKİRDEK) | Yön:1/2 & 2/1 | 1/2:25.50 2/1:21.35 | k_π:14033 | 🔒 SABİT                          | ✅ AKTİF
@@ -24,10 +21,7 @@ Cracovia - Lech Poznan       | 13.12 16:45 | A+ (ASAL)     | Yön:1/2       | 1/
 
 ⚡ MASADA 2: ASİMETRİK TAVAN ÇEKİRDEĞİ (A & B+ ÖNCELİK — ANA YÖN: 2/1)
 ------------------------------------------------------------------------------------------------------------------------------------------------
-Salford City - Colchester    | ⏰ 9 dk!     | B+ (ÇEKİRDEK) | Yön:2/1       | 1/2:34.50 2/1:20.30 | k_π:7958  | 📊 1/2:34.5->34.5 | 2/1:21.85->20.3 | ✅ AKTİF
-Dundee Utd - St. Mirren      | ⏰ 9 dk!     | A  (ÇEKİRDEK) | Yön:2/1       | 1/2:34.50 2/1:19.00 | k_π:5307  | 📊 1/2:34.5->34.5 | 2/1:18.85->19.0 | ✅ AKTİF
-Sheffield Utd - Burnley      | ⏰ 9 dk!     | B+ (ÇEKİRDEK) | Yön:2/1       | 1/2:34.50 2/1:22.70 | k_π:13171 | 📊 1/2:34.5->34.5 | 2/1:21.85->22.7 | ⚠️ İMZA BOZULDU (PAS)
-Villarreal - Vallecano       | ⏰ 24 dk!    | A  (ÇEKİRDEK) | Yön:2/1       | 1/2:34.50 2/1:19.50 | k_π:7958  | 📊 1/2:34.5->34.5 | 2/1:19.1->19.5 | ✅ AKTİF
+Villarreal - Vallecano       | ⏰ 3 dk!     | A  (ÇEKİRDEK) | Yön:2/1       | 1/2:34.50 2/1:19.70 | k_π:7958  | 📊 1/2:34.5->34.5 | 2/1:19.1->19.7 | ✅ AKTİF
 Man. City - Chelsea          | 12.12 20:30 | A  (ÇEKİRDEK) | Yön:2/1       | 1/2:34.50 2/1:19.70 | k_π:7958  | 📊 1/2:34.5->34.5 | 2/1:18.95->19.7 | ✅ AKTİF
 D. Dresden - E. Cottbus      | 12.12 22:30 | A  (ÇEKİRDEK) | Yön:2/1       | 1/2:34.00 2/1:19.35 | k_π:5307  | 🔒 SABİT                          | ✅ AKTİF
 Brest - Troyes               | 12.12 22:45 | B+ (ÇEKİRDEK) | Yön:2/1       | 1/2:34.50 2/1:21.85 | k_π:2369  | 🔒 SABİT                          | ✅ AKTİF
@@ -40,11 +34,7 @@ Atalanta - Genoa             | 14.12 20:30 | B+ (ÇEKİRDEK) | Yön:2/1       | 
 
 📋 MASADA 3: İKİNCİL HAVUZ (B ÖNCELİK — ANA YÖN: 2/1)
 ------------------------------------------------------------------------------------------------------------------------------------------------
-Ballymena Utd - Limavady Utd | ⏰ 9 dk!     | B  (HAVUZ)    | Yön:2/1       | 1/2:34.50 2/1:20.30 | k_π:7958  | 📊 1/2:34.5->34.5 | 2/1:20.15->20.3 | ⚠️ İMZA BOZULDU (PAS)
-Fleetwood - Swindon Town     | ⏰ 9 dk!     | B  (HAVUZ)    | Yön:2/1       | 1/2:34.50 2/1:23.15 | k_π:13171 | 📊 1/2:34.5->34.5 | 2/1:21.45->23.15 | ⚠️ İMZA BOZULDU (PAS)
-Oxford - Blackpool           | ⏰ 9 dk!     | B  (HAVUZ)    | Yön:2/1       | 1/2:34.50 2/1:19.90 | k_π:7958  | 🔒 SABİT                          | ✅ AKTİF
-Doncaster - Bromley          | ⏰ 9 dk!     | B  (HAVUZ)    | Yön:2/1       | 1/2:34.50 2/1:20.65 | k_π:90    | 📊 1/2:34.5->34.5 | 2/1:20.5->20.65 | ✅ AKTİF
-Utrecht - F. Sittard         | ⏰ 39 dk!    | B  (HAVUZ)    | Yön:2/1       | 1/2:34.50 2/1:20.65 | k_π:90    | 🔒 SABİT                          | ✅ AKTİF
+Utrecht - F. Sittard         | ⏰ 18 dk!    | B  (HAVUZ)    | Yön:2/1       | 1/2:34.50 2/1:20.65 | k_π:90    | 🔒 SABİT                          | ✅ AKTİF
 Zürih - Grasshoppers         | 12.12 20:00 | B  (HAVUZ)    | Yön:2/1       | 1/2:34.50 2/1:20.30 | k_π:7958  | 🔒 SABİT                          | ✅ AKTİF
 Heerenveen - Go Ahead Eagles | 12.12 20:45 | B  (HAVUZ)    | Yön:2/1       | 1/2:34.50 2/1:18.45 | k_π:5280  | 🔒 SABİT                          | ✅ AKTİF
 Las Palmas - Celta Vigo B    | 12.12 23:00 | B  (HAVUZ)    | Yön:2/1       | 1/2:34.50 2/1:21.85 | k_π:2369  | 📊 1/2:34.5->34.5 | 2/1:21.0->21.85 | ✅ AKTİF
