@@ -435,7 +435,7 @@
     "last_21": 20.75,
     "k_pi": 14033,
     "notified": true,
-    "closing_notified": false,
+    "closing_notified": true,
     "pas_notified": true,
     "settled": false
   },
