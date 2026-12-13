@@ -4,7 +4,7 @@ Aşağıdaki tablo her taramada otomatik güncellenir. Anlık yenilemek için **
 
 ```text
 ================================================================================================================================================
-🛰️  GKOK OTONOM İDDAA HT/FT RADARI (CANLI PANO)  |  13.12.2026 20:03:10  |  Aktif İY/MS: 31 Maç
+🛰️  GKOK OTONOM İDDAA HT/FT RADARI (CANLI PANO)  |  13.12.2026 21:05:37  |  Aktif İY/MS: 25 Maç
 ================================================================================================================================================
 
 🔑 MASADA 1: π-ASAL KİLİT (A+ ÖNCELİK — ANA YÖN: 1/2)
@@ -12,8 +12,7 @@ Aşağıdaki tablo her taramada otomatik güncellenir. Anlık yenilemek için **
 
 ⚡ MASADA 2: ASİMETRİK TAVAN ÇEKİRDEĞİ (A & B+ ÖNCELİK — ANA YÖN: 2/1)
 ------------------------------------------------------------------------------------------------------------------------------------------------
-R. Sociedad - Getafe         | ⏰ 26 dk!    | B+ (ÇEKİRDEK) | Yön:2/1       | 1/2:34.50 2/1:21.45 | k_π:90    | 📊 1/2:34.5->34.5 | 2/1:21.85->21.45 | ✅ AKTİF
-H. Rostock - Verl            | 13.12 21:30 | A  (ÇEKİRDEK) | Yön:2/1       | 1/2:34.50 2/1:19.00 | k_π:5307  | 📊 1/2:34.5->34.5 | 2/1:18.8->19.0 | ✅ AKTİF
+H. Rostock - Verl            | ⏰ 24 dk!    | A  (ÇEKİRDEK) | Yön:2/1       | 1/2:34.50 2/1:19.00 | k_π:5307  | 📊 1/2:34.5->34.5 | 2/1:18.8->19.0 | ✅ AKTİF
 Atalanta - Genoa             | 14.12 20:30 | B+ (ÇEKİRDEK) | Yön:2/1       | 1/2:34.50 2/1:21.85 | k_π:2369  | 🔒 SABİT                          | ✅ AKTİF
 
 📋 MASADA 3: İKİNCİL HAVUZ (B ÖNCELİK — ANA YÖN: 2/1)
