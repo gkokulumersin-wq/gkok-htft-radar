@@ -452,11 +452,11 @@
     "init_12": 34.5,
     "init_21": 18.85,
     "last_12": 34.5,
-    "last_21": 18.5,
+    "last_21": 18.65,
     "k_pi": 5307,
     "notified": true,
     "closing_notified": false,
-    "pas_notified": false,
+    "pas_notified": true,
     "settled": false
   },
   "3375794": {
@@ -891,12 +891,12 @@
     "kickoff_ts": 1797181200.0,
     "init_12": 22.7,
     "init_21": 34.5,
-    "last_12": 23.15,
+    "last_12": 23.6,
     "last_21": 34.5,
     "k_pi": 5209,
     "notified": true,
     "closing_notified": false,
-    "pas_notified": false,
+    "pas_notified": true,
     "settled": false
   },
   "3372671": {
@@ -932,7 +932,7 @@
     "init_12": 34.5,
     "init_21": 19.6,
     "last_12": 34.5,
-    "last_21": 19.6,
+    "last_21": 19.9,
     "k_pi": 7958,
     "notified": false,
     "closing_notified": false,
