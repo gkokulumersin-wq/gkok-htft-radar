@@ -4,7 +4,7 @@ Aşağıdaki tablo her taramada otomatik güncellenir. Anlık yenilemek için **
 
 ```text
 ================================================================================================================================================
-🛰️  GKOK OTONOM İDDAA HT/FT RADARI (CANLI PANO)  |  17.12.2026 11:28:07  |  Aktif İY/MS: 250 Maç
+🛰️  GKOK OTONOM İDDAA HT/FT RADARI (CANLI PANO)  |  17.12.2026 12:18:27  |  Aktif İY/MS: 250 Maç
 ================================================================================================================================================
 
 🔑 MASADA 1: π-ASAL KİLİT (A+ ÖNCELİK — ANA YÖN: 1/2)
@@ -13,7 +13,7 @@ Kongsvinger - Hamkam         | 17.12 20:00 | A+ (ASAL)     | Yön:1/2       | 1/
 Panathinaikos - Brighton     | 17.12 23:00 | A+ (ÇEKİRDEK) | Yön:1/2       | 1/2:22.70 2/1:34.50 | k_π:5209  | 🔒 SABİT                          | ✅ AKTİF
 Lugano - St. Truidense       | 17.12 23:00 | A+ (ASAL)     | Yön:1/2       | 1/2:26.50 2/1:21.85 | k_π:4372  | 📊 1/2:27.0->26.5 | 2/1:21.45->21.85 | ⚠️ İMZA BOZULDU (PAS)
 Hornchurch - Harrogate       | 19.12 15:30 | A+ (ÇEKİRDEK) | Yön:1/2       | 1/2:22.70 2/1:34.50 | k_π:5209  | 🔒 SABİT                          | ✅ AKTİF
-Bromley - Bradford           | 19.12 18:00 | A+ (ÇEKİRDEK) | Yön:1/2       | 1/2:22.70 2/1:34.50 | k_π:5209  | 🔒 SABİT                          | ✅ AKTİF
+Bromley - Bradford           | 19.12 18:00 | A+ (ÇEKİRDEK) | Yön:1/2       | 1/2:22.30 2/1:34.50 | k_π:7340  | 📊 1/2:22.7->22.3 | 2/1:34.5->34.5 | ⚠️ İMZA BOZULDU (PAS)
 Accrington - Chesterfield    | 19.12 18:00 | A+ (ÇEKİRDEK) | Yön:1/2       | 1/2:22.70 2/1:34.50 | k_π:5209  | 🔒 SABİT                          | ✅ AKTİF
 Burgos - Girona              | 19.12 20:30 | A+ (ASAL)     | Yön:1/2       | 1/2:29.00 2/1:32.00 | k_π:3853  | 🔒 SABİT                          | ✅ AKTİF
 Gençlerbirliği - Çorum FK    | 20.12 13:30 | A+ (ASAL)     | Yön:1/2       | 1/2:27.00 2/1:29.00 | k_π:24049 | 🔒 SABİT                          | ✅ AKTİF
@@ -30,7 +30,7 @@ Almeria - Real Valladolid    | 19.12 23:00 | B+ (ÇEKİRDEK) | Yön:2/1       | 
 CSKA Sofya - Thun            | 17.12 23:00 | B  (HAVUZ)    | Yön:2/1       | 1/2:34.50 2/1:19.80 | k_π:7958  | 📊 1/2:34.5->34.5 | 2/1:20.35->19.8 | ✅ AKTİF
 Ajax - Getafe                | 17.12 23:00 | B  (HAVUZ)    | Yön:2/1       | 1/2:34.50 2/1:19.70 | k_π:7958  | 📊 1/2:34.5->34.5 | 2/1:20.6->19.7 | ⚠️ İMZA BOZULDU (PAS)
 Midtjylland - Hajduk Split   | 17.12 23:00 | B  (HAVUZ)    | Yön:2/1       | 1/2:34.50 2/1:21.30 | k_π:90    | 📊 1/2:34.5->34.5 | 2/1:21.05->21.3 | ⚠️ İMZA BOZULDU (PAS)
-KAA Gent - Brann             | 17.12 23:00 | B  (HAVUZ)    | Yön:2/1       | 1/2:34.50 2/1:20.10 | k_π:7958  | 📊 1/2:34.5->34.5 | 2/1:19.5->20.1 | ✅ AKTİF
+KAA Gent - Brann             | 17.12 23:00 | B  (HAVUZ)    | Yön:2/1       | 1/2:34.50 2/1:20.45 | k_π:7958  | 📊 1/2:34.5->34.5 | 2/1:19.5->20.45 | ✅ AKTİF
 Nürnberg - Osnabrück         | 18.12 20:30 | B  (HAVUZ)    | Yön:2/1       | 1/2:34.50 2/1:20.85 | k_π:90    | 🔒 SABİT                          | ✅ AKTİF
 Telstar - Willem II          | 18.12 22:00 | B  (HAVUZ)    | Yön:2/1       | 1/2:34.50 2/1:21.00 | k_π:90    | 🔒 SABİT                          | ✅ AKTİF
 H. Rostock - Preussen Munster | 19.12 16:00 | B  (HAVUZ)    | Yön:2/1       | 1/2:34.50 2/1:21.35 | k_π:90    | 🔒 SABİT                          | ✅ AKTİF
