@@ -48,7 +48,7 @@
     "mesa": "MASA1_SNIPER",
     "grade": "M1 (SNIPER)",
     "direction": "2/1",
-    "surge": 1.2586,
+    "surge": 1.2457,
     "first_seen": "17.12 13:02",
     "kickoff_str": "18.12 23:00",
     "kickoff_ts": 1797624000.0,
@@ -604,7 +604,7 @@
     "last_21": 24.45,
     "k_pi": 10625,
     "notified": true,
-    "closing_notified": false,
+    "closing_notified": true,
     "pas_notified": false,
     "settled": false
   }
