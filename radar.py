@@ -18,16 +18,23 @@ CHATS_RAW = os.environ.get("TELEGRAM_CHATS", "").strip()
 HEDEFLER = [c.strip() for c in CHATS_RAW.split(",") if c.strip()]
 TELEGRAM_ACTIVE = bool(TOKEN and HEDEFLER)
 
-PI_DIGITS_COUNT = 50000
+PI_DIGITS_COUNT = 30000
 HISTORY_FILE = "gkok_odds_memory_v5.json"
 CSV_LOG_FILE = "gkok_performance_log.csv"
 README_FILE = "README.md"
 
 TR_TZ = timezone(timedelta(hours=3))
 
-PROVEN_PI_PRIMES = {5209, 14033, 7523}
-PROVEN_ASYM_A = {5307}
-PROVEN_ASYM_BPLUS = {2369}
+# GKOK 2H-SURGE + π-ASAL KİLİT v2 EŞİKLERİ (625 Maçlık Backtest ile %100 Eşit)
+GOLD_SURGE_MIN      = 1.220
+SURGE_CORE_MAX      = 1.350
+SURGE_WIDE_MAX      = 1.405
+MAX_FAV_ODD         = 4.60
+MIN_REV_ODD         = 19.00
+
+SNIPER_MAX_UNDERDOG = 6.80
+SNIPER_MIN_REV_ODD  = 24.45
+PI_EARLY_LIMIT      = 12000
 
 ESPN_LEAGUES = [
     "eng.1", "eng.2", "eng.3", "eng.4",
@@ -38,9 +45,9 @@ ESPN_LEAGUES = [
 ]
 
 # ==============================================================================
-# 2. MATEMATİK ÇEKİRDEĞİ: π-UZAYI VE ASAL ELEK
+# 2. MATEMATİK ÇEKİRDEĞİ: π-UZAYI VE ASAL ELEK (1-TABANLI İNDEKS)
 # ==============================================================================
-def build_pi_and_primes(n_digits: int = 50000):
+def build_pi_and_primes(n_digits: int = 30000):
     scale = 10 ** (n_digits + 20)
     def arccot(x: int) -> int:
         x2 = x * x
@@ -119,13 +126,13 @@ def fetch_nesine_htft_bulletin():
     return parsed_matches
 
 # ==============================================================================
-# 4. PERFORMANS KARNESİ HESAPLAYICI
+# 4. PERFORMANS KARNESİ HESAPLAYICI (MASA 0A, 0B, 1)
 # ==============================================================================
 def compute_scorecard(memory: dict):
     stats = {
-        "MASA1_PI": {"total": 0, "settled": 0, "won": 0, "pnl": 0.0},
-        "MASA2_CORE": {"total": 0, "settled": 0, "won": 0, "pnl": 0.0},
-        "MASA3_POOL": {"total": 0, "settled": 0, "won": 0, "pnl": 0.0},
+        "MASA0A_SNIPER_ASAL": {"total": 0, "settled": 0, "won": 0, "pnl": 0.0},
+        "MASA0B_WIDE_ASAL":   {"total": 0, "settled": 0, "won": 0, "pnl": 0.0},
+        "MASA1_SNIPER":       {"total": 0, "settled": 0, "won": 0, "pnl": 0.0},
     }
     for r in memory.values():
         m_key = r.get("mesa")
@@ -141,23 +148,26 @@ def compute_scorecard(memory: dict):
 
 def format_telegram_scorecard(memory: dict) -> str:
     sc = compute_scorecard(memory)
-    m1 = sc["MASA1_PI"]
-    m2 = sc["MASA2_CORE"]
+    m0a = sc["MASA0A_SNIPER_ASAL"]
+    m0b = sc["MASA0B_WIDE_ASAL"]
+    m1  = sc["MASA1_SNIPER"]
 
-    wr1 = (m1["won"] / m1["settled"] * 100) if m1["settled"] > 0 else 0.0
-    wr2 = (m2["won"] / m2["settled"] * 100) if m2["settled"] > 0 else 0.0
+    wr0a = (m0a["won"] / m0a["settled"] * 100) if m0a["settled"] > 0 else 0.0
+    wr0b = (m0b["won"] / m0b["settled"] * 100) if m0b["settled"] > 0 else 0.0
+    wr1  = (m1["won"]  / m1["settled"]  * 100) if m1["settled"]  > 0 else 0.0
 
-    tot_settled = m1["settled"] + m2["settled"]
-    tot_won = m1["won"] + m2["won"]
-    tot_pnl = round(m1["pnl"] + m2["pnl"], 2)
+    tot_settled = m0a["settled"] + m0b["settled"] + m1["settled"]
+    tot_won = m0a["won"] + m0b["won"] + m1["won"]
+    tot_pnl = round(m0a["pnl"] + m0b["pnl"] + m1["pnl"], 2)
     tot_wr = (tot_won / tot_settled * 100) if tot_settled > 0 else 0.0
 
     return (
         f"\n━━━━━━━━━━━━━━━━━━━━\n"
         f"📊 <b>GÜNCEL PERFORMANS KARNESİ</b>\n"
-        f"🔑 <b>MASA 1 (A+):</b> <code>{m1['won']}/{m1['settled']}</code> (%{wr1:.1f}) | Net: <b>{m1['pnl']:+.2f} br</b>\n"
-        f"⚡ <b>MASA 2 (A/B+):</b> <code>{m2['won']}/{m2['settled']}</code> (%{wr2:.1f}) | Net: <b>{m2['pnl']:+.2f} br</b>\n"
-        f"💼 <b>TOPLAM ÇEKİRDEK:</b> <code>{tot_won}/{tot_settled}</code> (%{tot_wr:.1f}) | Net: <b>{tot_pnl:+.2f} br</b>"
+        f"💎 <b>MASA 0A (Sniper+Asal):</b> <code>{m0a['won']}/{m0a['settled']}</code> (%{wr0a:.1f}) | Net: <b>{m0a['pnl']:+.2f} br</b>\n"
+        f"🔑 <b>MASA 0B (Geniş+Asal):</b> <code>{m0b['won']}/{m0b['settled']}</code> (%{wr0b:.1f}) | Net: <b>{m0b['pnl']:+.2f} br</b>\n"
+        f"🎯 <b>MASA 1 (Sniper Bileşik):</b> <code>{m1['won']}/{m1['settled']}</code> (%{wr1:.1f}) | Net: <b>{m1['pnl']:+.2f} br</b>\n"
+        f"💼 <b>TOPLAM:</b> <code>{tot_won}/{tot_settled}</code> (%{tot_wr:.1f}) | Net: <b>{tot_pnl:+.2f} br</b>"
     )
 
 # ==============================================================================
@@ -265,20 +275,9 @@ def settle_pending_matches(memory: dict, now: datetime):
             last_12 = rec.get("last_12", rec["init_12"])
             last_21 = rec.get("last_21", rec["init_21"])
 
-            if target_dir == "1/2 & 2/1":
-                if actual_htft == "1/2":
-                    won = True
-                    pnl = round((last_12 * 0.5) - 1.0, 2)
-                elif actual_htft == "2/1":
-                    won = True
-                    pnl = round((last_21 * 0.5) - 1.0, 2)
-                else:
-                    won = False
-                    pnl = -1.00
-            else:
-                won = (actual_htft == target_dir)
-                used_odd = last_12 if target_dir == "1/2" else last_21
-                pnl = round(used_odd - 1.0, 2) if won else -1.00
+            won = (actual_htft == target_dir)
+            used_odd = last_12 if target_dir == "1/2" else last_21
+            pnl = round(used_odd - 1.0, 2) if won else -1.00
 
             rec["settled"] = True
             rec["won"] = won
@@ -288,13 +287,13 @@ def settle_pending_matches(memory: dict, now: datetime):
 
             scorecard_footer = format_telegram_scorecard(memory)
 
-            if rec["mesa"] in ("MASA1_PI", "MASA2_CORE"):
+            if rec["mesa"] in ("MASA0A_SNIPER_ASAL", "MASA0B_WIDE_ASAL", "MASA1_SNIPER"):
                 if won:
                     send_telegram(
                         f"🏆 <b>İSABET! [{rec['grade'].strip()}]</b>\n"
                         f"⚽ <b>{rec['title']}</b>\n"
                         f"📊 Skor: <code>{rec['score_str']}</code> (<b>{actual_htft}</b>)\n"
-                        f"💰 Maç Net Kâr: <b>+{pnl:.2f} br</b>"
+                        f"💰 Tek Yön Net Kâr: <b>+{pnl:.2f} br</b>"
                         f"{scorecard_footer}"
                     )
                 else:
@@ -302,7 +301,7 @@ def settle_pending_matches(memory: dict, now: datetime):
                         f"📉 <b>SONUÇ [{rec['grade'].strip()}]</b>\n"
                         f"⚽ <b>{rec['title']}</b>\n"
                         f"📊 Skor: <code>{rec['score_str']}</code> (Gelen: <b>{actual_htft}</b> | Hedef: <b>{target_dir}</b>)\n"
-                        f"💸 Maç Net: <b>{pnl:.2f} br</b>"
+                        f"💸 Tek Yön Net: <b>{pnl:.2f} br</b>"
                         f"{scorecard_footer}"
                     )
 
@@ -318,42 +317,46 @@ def load_memory():
             return {}
     return {}
 
-def build_full_board_text(masa1_pi, masa2_core, masa3_pool, sc, now, active_count) -> str:
+def build_full_board_text(masa0a, masa0b, masa1, sc, now, active_count) -> str:
     out = []
-    out.append("=" * 144)
-    out.append(f"🛰️  GKOK OTONOM İDDAA HT/FT RADARI (CANLI PANO)  |  {now.strftime('%d.%m.%Y %H:%M:%S')}  |  Aktif İY/MS: {active_count} Maç")
-    out.append("=" * 144)
+    out.append("=" * 156)
+    out.append(f"🛰️  GKOK 2H-SURGE + π-ASAL v2 (CANLI PANO)  |  {now.strftime('%d.%m.%Y %H:%M:%S')}  |  Aktif İY/MS: {active_count} Maç")
+    out.append("=" * 156)
 
-    out.append("\n🔑 MASADA 1: π-ASAL KİLİT (A+ ÖNCELİK — ANA YÖN: 1/2)")
-    out.append("-" * 144)
-    for s in sorted(masa1_pi, key=lambda x: x["mins_left"] if x["mins_left"] > 0 else 99999):
-        out.append(f"{s['title']:<28} | {s['time']:<11} | {s['grade']:<13} | Yön:{s['direction']:<9} | 1/2:{s['o12']:>5.2f} 2/1:{s['o21']:>5.2f} | k_π:{s['k_pi']:<5} | {s['drift']:<32} | {s['status']}")
+    out.append("\n💎 MASA 0A: HİBRİT SNIPER (Surge <= 1.350 + 🔑 π-ASAL | Backtest: 1/10 — Tek Yön ROI %+148.5)")
+    out.append("-" * 156)
+    for s in sorted(masa0a, key=lambda x: x["mins_left"] if x["mins_left"] > 0 else 99999):
+        out.append(f"{s['title']:<28} | {s['time']:<11} | Surge:{s['surge']:.3f} | {s['grade']:<13} | Yön:{s['direction']:<3} | 1/2:{s['o12']:>5.2f} 2/1:{s['o21']:>5.2f} | k_π:{s['k_pi']:<5} | {s['drift']:<28} | {s['status']}")
 
-    out.append("\n⚡ MASADA 2: ASİMETRİK TAVAN ÇEKİRDEĞİ (A & B+ ÖNCELİK — ANA YÖN: 2/1)")
-    out.append("-" * 144)
-    for s in sorted(masa2_core, key=lambda x: x["mins_left"] if x["mins_left"] > 0 else 99999):
-        out.append(f"{s['title']:<28} | {s['time']:<11} | {s['grade']:<13} | Yön:{s['direction']:<9} | 1/2:{s['o12']:>5.2f} 2/1:{s['o21']:>5.2f} | k_π:{s['k_pi']:<5} | {s['drift']:<32} | {s['status']}")
+    out.append("\n🔑 MASA 0B: HİBRİT GENİŞ EK (1.350 < Surge <= 1.405 + 🔑 π-ASAL | 0A+0B: 2/15 — Asim. ROI %+84.0)")
+    out.append("-" * 156)
+    for s in sorted(masa0b, key=lambda x: x["mins_left"] if x["mins_left"] > 0 else 99999):
+        out.append(f"{s['title']:<28} | {s['time']:<11} | Surge:{s['surge']:.3f} | {s['grade']:<13} | Yön:{s['direction']:<3} | 1/2:{s['o12']:>5.2f} 2/1:{s['o21']:>5.2f} | k_π:{s['k_pi']:<5} | {s['drift']:<28} | {s['status']}")
 
-    out.append("\n📋 MASADA 3: İKİNCİL HAVUZ (B ÖNCELİK — ANA YÖN: 2/1)")
-    out.append("-" * 144)
-    for s in sorted(masa3_pool, key=lambda x: x["mins_left"] if x["mins_left"] > 0 else 99999):
-        out.append(f"{s['title']:<28} | {s['time']:<11} | {s['grade']:<13} | Yön:{s['direction']:<9} | 1/2:{s['o12']:>5.2f} 2/1:{s['o21']:>5.2f} | k_π:{s['k_pi']:<5} | {s['drift']:<32} | {s['status']}")
+    out.append("\n🎯 MASA 1: SNIPER BİLEŞİK (1.22-1.35 | <=6.80 | Ters>=24.45 | Backtest: 6/66 — +48.00 br / ROI %+72.7)")
+    out.append("-" * 156)
+    for s in sorted(masa1, key=lambda x: x["mins_left"] if x["mins_left"] > 0 else 99999):
+        out.append(f"{s['title']:<28} | {s['time']:<11} | Surge:{s['surge']:.3f} | {s['grade']:<13} | Yön:{s['direction']:<3} | 1/2:{s['o12']:>5.2f} 2/1:{s['o21']:>5.2f} | k_π:{s['k_pi']:<5} | {s['drift']:<28} | {s['status']}")
 
     out.append("\n📊 CANLI PERFORMANS KARNESİ (OTOMATİK SKOR & ROI TAKİBİ — Kayıt: gkok_performance_log.csv)")
-    out.append("-" * 144)
-    for label, key in [("MASADA 1 (A+ π-Asal)", "MASA1_PI"), ("MASADA 2 (A/B+ Tavan)", "MASA2_CORE"), ("MASADA 3 (B Havuz)", "MASA3_POOL")]:
+    out.append("-" * 156)
+    for label, key in [
+        ("MASA 0A (Sniper+Asal)",  "MASA0A_SNIPER_ASAL"),
+        ("MASA 0B (Geniş+Asal)",   "MASA0B_WIDE_ASAL"),
+        ("MASA 1  (Sniper Bileş)", "MASA1_SNIPER"),
+    ]:
         st = sc[key]
         wr = (st["won"] / st["settled"] * 100) if st["settled"] > 0 else 0.0
         roi = (st["pnl"] / st["settled"] * 100) if st["settled"] > 0 else 0.0
         out.append(f"   {label:<24} | Kayıtlı: {st['total']:<3} | Biten: {st['settled']:<3} | İsabet: {st['won']:<3} | Başarı: %{wr:>5.1f} | Net Kâr: {st['pnl']:>+7.2f} br | ROI: %{roi:>+6.1f}")
-    out.append("=" * 144)
+    out.append("=" * 156)
     return "\n".join(out)
 
 def save_all_outputs(mem: dict, board_text: str):
     with open(HISTORY_FILE, "w", encoding="utf-8") as f:
         json.dump(mem, f, ensure_ascii=False, indent=2)
 
-    headers = ["Tarih", "Masa", "Derece", "Mac", "Yon", "Acilis_1_2", "Son_1_2",
+    headers = ["Tarih", "Masa", "Derece", "Mac", "Yon", "Surge", "Acilis_1_2", "Son_1_2",
                "Acilis_2_1", "Son_2_1", "k_pi", "Durum", "Gerceklesen_IYMS", "Skor", "Net_Kar_Br"]
     with open(CSV_LOG_FILE, "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f, delimiter=";")
@@ -366,6 +369,7 @@ def save_all_outputs(mem: dict, board_text: str):
                 r.get("grade", "").strip(),
                 r.get("title", ""),
                 r.get("direction", ""),
+                r.get("surge", ""),
                 r.get("init_12", ""),
                 r.get("last_12", r.get("init_12", "")),
                 r.get("init_21", ""),
@@ -377,9 +381,8 @@ def save_all_outputs(mem: dict, board_text: str):
                 r.get("pnl", 0.0)
             ])
 
-    # GitHub Repo Ana Sayfası Canlı Panosu (README.md)
     md_content = (
-        "# 🛰️ GKOK HT/FT Otonom Radar Panosu\n\n"
+        "# 🛰️ GKOK HT/FT Otonom Radar Panosu (2H-Surge + π-Asal v2)\n\n"
         "Aşağıdaki tablo her taramada otomatik güncellenir. Anlık yenilemek için **Actions → GKOK HT/FT Autonomous Radar → Run workflow** butonunu kullanabilirsiniz.\n\n"
         "```text\n"
         f"{board_text}\n"
@@ -405,58 +408,57 @@ def send_telegram(msg: str):
         except Exception as e:
             print(f"Telegram Baglanti Hatasi ({chat_id}): {e}")
 
-def build_telegram_digest(masa1_list: list, masa2_list: list, now: datetime) -> str:
-    lines = [f"🛰️ <b>GKOK HT/FT RADAR ÖZETİ</b> (<code>{now.strftime('%d.%m %H:%M')}</code>)"]
-
-    lines.append("\n🔑 <b>MASADA 1: π-ASAL KİLİT (A+ | Yön: 1/2)</b>")
-    if not masa1_list:
+def _format_tg_section(title: str, items: list) -> list:
+    lines = [f"\n{title}"]
+    if not items:
         lines.append("• <i>Aktif aday yok</i>")
     else:
-        for s in sorted(masa1_list, key=lambda x: x["mins_left"] if x["mins_left"] > 0 else 99999):
-            g_short = "ÇEKİRDEK" if "ÇEKİRDEK" in s["grade"] else "ASAL"
+        for s in sorted(items, key=lambda x: x["mins_left"] if x["mins_left"] > 0 else 99999):
             st_icon = "✅" if "AKTİF" in s["status"] else "⚠️PAS"
             drift_note = "" if "SABİT" in s["drift"] else f" [{s['drift'].replace('📊 ', '')}]"
             lines.append(
-                f"• <b>{s['title']}</b> | <code>{s['time']}</code> | {g_short}\n"
+                f"• <b>{s['title']}</b> | <code>{s['time']}</code> | Surge:<code>{s['surge']:.3f}</code>\n"
                 f"   Yön: <b>{s['direction']}</b> | 1/2:<code>{s['o12']:.2f}</code> 2/1:<code>{s['o21']:.2f}</code> | k_π:<code>{s['k_pi']}</code> {st_icon}{drift_note}"
             )
+    return lines
 
-    lines.append("\n⚡ <b>MASADA 2: ASİMETRİK TAVAN (A/B+ | Yön: 2/1)</b>")
-    if not masa2_list:
-        lines.append("• <i>Aktif aday yok</i>")
-    else:
-        for s in sorted(masa2_list, key=lambda x: x["mins_left"] if x["mins_left"] > 0 else 99999):
-            g_short = s["grade"].split()[0]
-            st_icon = "✅" if "AKTİF" in s["status"] else "⚠️PAS"
-            drift_note = "" if "SABİT" in s["drift"] else f" [{s['drift'].replace('📊 ', '')}]"
-            lines.append(
-                f"• <b>{s['title']}</b> | <code>{s['time']}</code> | <b>{g_short}</b>\n"
-                f"   Yön: <b>{s['direction']}</b> | 1/2:<code>{s['o12']:.2f}</code> 2/1:<code>{s['o21']:.2f}</code> | k_π:<code>{s['k_pi']}</code> {st_icon}{drift_note}"
-            )
-
+def build_telegram_digest(masa0a: list, masa0b: list, masa1: list, now: datetime) -> str:
+    lines = [f"🛰️ <b>GKOK 2H-SURGE + π-ASAL v2</b> (<code>{now.strftime('%d.%m %H:%M')}</code>)"]
+    lines.extend(_format_tg_section("💎 <b>MASA 0A: HİBRİT SNIPER (1/10 — %+148.5)</b>", masa0a))
+    lines.extend(_format_tg_section("🔑 <b>MASA 0B: HİBRİT GENİŞ EK (2/15 — %+84.0)</b>", masa0b))
+    lines.extend(_format_tg_section("🎯 <b>MASA 1: SNIPER BİLEŞİK (6/66 — +48.00 br)</b>", masa1))
     return "\n".join(lines)
 
 # ==============================================================================
-# 7. TEK GEÇİŞLİ ÇALIŞMA MOTORU
+# 7. TEK GEÇİŞLİ SINIFLANDIRMA VE ÇALIŞMA MOTORU
 # ==============================================================================
-def classify_signal(odd_11, odd_22, odd_12, odd_21, k_pi, is_prime_k):
-    cond_pi = (min(odd_11, odd_22) >= 2.00) and (21.0 <= odd_12 <= 30.5) and (21.0 <= odd_21 <= 34.5) and is_prime_k
-    cond_asym = (min(odd_11, odd_22) >= 1.95) and (odd_12 >= 34.0) and (18.3 <= odd_21 <= 21.9)
+def classify_signal(odd_11, odd_x1, odd_x2, odd_22, odd_12, odd_21, k_pi, is_prime_k):
+    r_home = odd_x1 / odd_11
+    r_away = odd_x2 / odd_22
+    min_surge = min(r_home, r_away)
 
-    if cond_pi:
-        direction = "1/2 & 2/1" if k_pi == 14033 else "1/2"
-        grade = "A+ (ÇEKİRDEK)" if k_pi in PROVEN_PI_PRIMES else "A+ (ASAL)"
-        return "MASA1_PI", grade, direction
+    if min(odd_11, odd_22) > MAX_FAV_ODD or min(odd_12, odd_21) < MIN_REV_ODD:
+        return None, None, None, min_surge
 
-    if cond_asym:
-        if k_pi in PROVEN_ASYM_A:
-            return "MASA2_CORE", "A  (ÇEKİRDEK)", "2/1"
-        elif k_pi in PROVEN_ASYM_BPLUS:
-            return "MASA2_CORE", "B+ (ÇEKİRDEK)", "2/1"
+    if min_surge > SURGE_WIDE_MAX:
+        return None, None, None, min_surge
+
+    direction = "1/2" if odd_12 <= odd_21 else "2/1"
+    is_core = (min_surge <= SURGE_CORE_MAX)
+    is_gold = (GOLD_SURGE_MIN <= min_surge <= SURGE_CORE_MAX)
+    is_sniper = is_gold and (max(odd_11, odd_22) <= SNIPER_MAX_UNDERDOG) and (min(odd_12, odd_21) >= SNIPER_MIN_REV_ODD)
+
+    if is_prime_k:
+        early_tag = "★ ERKEN" if k_pi <= PI_EARLY_LIMIT else "ASAL"
+        if is_core:
+            return "MASA0A_SNIPER_ASAL", f"0A ({early_tag})", direction, min_surge
         else:
-            return "MASA3_POOL", "B  (HAVUZ)", "2/1"
+            return "MASA0B_WIDE_ASAL", f"0B ({early_tag})", direction, min_surge
 
-    return None, None, None
+    if is_sniper:
+        return "MASA1_SNIPER", "M1 (SNIPER)", direction, min_surge
+
+    return None, None, None, min_surge
 
 def run_once():
     now = datetime.now(TR_TZ)
@@ -471,7 +473,7 @@ def run_once():
         print("Nesine bulteni alinamadi, mevcut hafiza korundu.")
         return
 
-    masa1_pi, masa2_core, masa3_pool = [], [], []
+    masa0a, masa0b, masa1 = [], [], []
     active_count = 0
     should_send_digest = is_brand_new
 
@@ -481,13 +483,16 @@ def run_once():
         active_count += 1
 
         odds = m["odds"]
-        odd_11, odd_12, odd_21, odd_22 = odds[0], odds[2], odds[6], odds[8]
+        odd_11, odd_12, odd_x1, odd_x2, odd_21, odd_22 = odds[0], odds[2], odds[3], odds[5], odds[6], odds[8]
 
         sig4 = f"{int(round(odd_12))%100:02d}{int(round(odd_21))%100:02d}"
-        k_pi = pi_str.find(sig4)
+        idx = pi_str.find(sig4)
+        k_pi = (idx + 1) if idx != -1 else -1  # Backtest ile %100 aynı (1-tabanlı)
         is_prime_k = bool(prime_sieve[k_pi]) if 0 < k_pi < len(prime_sieve) else False
 
-        mesa, grade, direction = classify_signal(odd_11, odd_22, odd_12, odd_21, k_pi, is_prime_k)
+        mesa, grade, direction, min_surge = classify_signal(
+            odd_11, odd_x1, odd_x2, odd_22, odd_12, odd_21, k_pi, is_prime_k
+        )
 
         mid = m["id"] or m["title"]
         time_str = m["kickoff"].strftime("%d.%m %H:%M") if m["kickoff"] else "Belirsiz"
@@ -501,6 +506,7 @@ def run_once():
                 "mesa": mesa,
                 "grade": grade,
                 "direction": direction,
+                "surge": round(min_surge, 4),
                 "first_seen": now.strftime("%d.%m %H:%M"),
                 "kickoff_str": time_str,
                 "kickoff_ts": ko_ts,
@@ -519,6 +525,7 @@ def run_once():
             rec = memory[mid]
             rec["last_12"] = odd_12
             rec["last_21"] = odd_21
+            rec["surge"] = round(min_surge, 4)
             if ko_ts > 0:
                 rec["kickoff_ts"] = ko_ts
                 rec["kickoff_str"] = time_str
@@ -537,6 +544,7 @@ def run_once():
                 "title": m["title"],
                 "time": window_tag,
                 "mins_left": mins_left,
+                "surge": min_surge,
                 "grade": rec["grade"],
                 "direction": rec["direction"],
                 "o12": odd_12,
@@ -546,14 +554,14 @@ def run_once():
                 "status": status_tag
             }
 
-            if rec["mesa"] == "MASA1_PI":
-                masa1_pi.append(item)
-            elif rec["mesa"] == "MASA2_CORE":
-                masa2_core.append(item)
-            else:
-                masa3_pool.append(item)
+            if rec["mesa"] == "MASA0A_SNIPER_ASAL":
+                masa0a.append(item)
+            elif rec["mesa"] == "MASA0B_WIDE_ASAL":
+                masa0b.append(item)
+            elif rec["mesa"] == "MASA1_SNIPER":
+                masa1.append(item)
 
-            if rec["mesa"] in ("MASA1_PI", "MASA2_CORE"):
+            if rec["mesa"] in ("MASA0A_SNIPER_ASAL", "MASA0B_WIDE_ASAL", "MASA1_SNIPER"):
                 if not rec.get("notified") and is_valid:
                     memory[mid]["notified"] = True
                     should_send_digest = True
@@ -564,11 +572,11 @@ def run_once():
                     memory[mid]["pas_notified"] = True
                     should_send_digest = True
 
-    if should_send_digest and (masa1_pi or masa2_core):
-        send_telegram(build_telegram_digest(masa1_pi, masa2_core, now))
+    if should_send_digest and (masa0a or masa0b or masa1):
+        send_telegram(build_telegram_digest(masa0a, masa0b, masa1, now))
 
     sc = compute_scorecard(memory)
-    board_text = build_full_board_text(masa1_pi, masa2_core, masa3_pool, sc, now, active_count)
+    board_text = build_full_board_text(masa0a, masa0b, masa1, sc, now, active_count)
     print(board_text)
     save_all_outputs(memory, board_text)
 
