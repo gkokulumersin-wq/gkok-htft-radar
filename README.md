@@ -4,7 +4,7 @@ Aşağıdaki tablo her taramada otomatik güncellenir. Anlık yenilemek için **
 
 ```text
 ============================================================================================================================================================
-🛰️  GKOK 2H-SURGE + π-ASAL v2 (CANLI PANO)  |  17.12.2026 13:05:36  |  Aktif İY/MS: 250 Maç
+🛰️  GKOK 2H-SURGE + π-ASAL v2 (CANLI PANO)  |  17.12.2026 13:45:57  |  Aktif İY/MS: 250 Maç
 ============================================================================================================================================================
 
 💎 MASA 0A: HİBRİT SNIPER (Surge <= 1.350 + 🔑 π-ASAL | Backtest: 1/10 — Tek Yön ROI %+148.5)
@@ -31,7 +31,7 @@ Volos - APO Levadeiakos      | 19.12 18:00 | Surge:1.343 | M1 (SNIPER)   | Yön:
 Derby County - Lincoln City  | 19.12 18:00 | Surge:1.338 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:28.00 | k_π:2922  | 🔒 SABİT                      | ✅ AKTİF
 Wrexham - QPR                | 19.12 18:00 | Surge:1.310 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:28.50 | k_π:2922  | 🔒 SABİT                      | ✅ AKTİF
 Valencia - Espanyol          | 19.12 18:15 | Surge:1.306 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:27.50 | k_π:2922  | 🔒 SABİT                      | ✅ AKTİF
-F. Karagümrük - Bodrum FK    | 19.12 19:00 | Surge:1.291 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:24.00 | k_π:10625 | 📊 1/2:34.5->34.5 | 2/1:24.45->24.0 | ⚠️ İMZA BOZULDU (PAS)
+F. Karagümrük - Bodrum FK    | 19.12 19:00 | Surge:1.316 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:24.45 | k_π:10625 | 🔒 SABİT                      | ✅ AKTİF
 Empoli - Sampdoria           | 19.12 19:15 | Surge:1.347 | M1 (SNIPER)   | Yön:1/2 | 1/2:28.00 2/1:34.50 | k_π:1090  | 🔒 SABİT                      | ✅ AKTİF
 AE Kifisia - Atromitos       | 19.12 21:00 | Surge:1.331 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.50 | k_π:12992 | 🔒 SABİT                      | ✅ AKTİF
 Arouca - Casa Pia            | 19.12 23:30 | Surge:1.261 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:24.45 | k_π:10625 | 🔒 SABİT                      | ✅ AKTİF
