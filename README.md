@@ -4,7 +4,7 @@ Aşağıdaki tablo her taramada otomatik güncellenir. Anlık yenilemek için **
 
 ```text
 ============================================================================================================================================================
-🛰️  GKOK 2H-SURGE + π-ASAL v2 (CANLI PANO)  |  17.12.2026 23:53:51  |  Aktif İY/MS: 230 Maç
+🛰️  GKOK 2H-SURGE + π-ASAL v2 (CANLI PANO)  |  18.12.2026 00:26:30  |  Aktif İY/MS: 232 Maç
 ============================================================================================================================================================
 
 💎 MASA 0A: HİBRİT SNIPER (Surge <= 1.350 + 🔑 π-ASAL | Backtest: 1/10 — Tek Yön ROI %+148.5)
@@ -21,7 +21,7 @@ Albacete - Mallorca          | 20.12 16:00 | Surge:1.383 | 0B (★ ERKEN)  | Yö
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 Hellas Verona - Cremonese    | 18.12 22:30 | Surge:1.321 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:24.45 | k_π:10625 | 🔒 SABİT                      | ✅ AKTİF
 Cambridge - Stevenage        | 18.12 22:45 | Surge:1.237 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:28.00 | k_π:2922  | 📊 1/2:34.5->34.5 | 2/1:28.5->28.0 | ✅ AKTİF
-W. Bromwich - Sheffield Utd  | 18.12 23:00 | Surge:1.259 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.00 | k_π:12992 | 🔒 SABİT                      | ✅ AKTİF
+W. Bromwich - Sheffield Utd  | 18.12 23:00 | Surge:1.276 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.00 | k_π:12992 | 🔒 SABİT                      | ✅ AKTİF
 Fukuoka - Shimizu            | 19.12 08:30 | Surge:1.268 | M1 (SNIPER)   | Yön:1/2 | 1/2:34.50 2/1:34.50 | k_π:8125  | 🔒 SABİT                      | ✅ AKTİF
 Sutton Utd - Kidderminster Harriers | 19.12 15:30 | Surge:1.281 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:27.00 | k_π:628   | 🔒 SABİT                      | ✅ AKTİF
 Northampton - Exeter City    | 19.12 15:30 | Surge:1.227 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:30.50 | k_π:666   | 🔒 SABİT                      | ✅ AKTİF
@@ -36,14 +36,14 @@ AE Kifisia - Atromitos       | 19.12 21:00 | Surge:1.331 | M1 (SNIPER)   | Yön:
 Arouca - Casa Pia            | 19.12 23:30 | Surge:1.270 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:24.85 | k_π:6020  | 📊 1/2:34.5->34.5 | 2/1:24.45->24.85 | ✅ AKTİF
 Torino - Cagliari            | 20.12 17:00 | Surge:1.276 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:27.00 | k_π:628   | 🔒 SABİT                      | ✅ AKTİF
 Nottingham F. - Everton      | 20.12 17:00 | Surge:1.326 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:27.00 | k_π:628   | 🔒 SABİT                      | ✅ AKTİF
-Tenerife - Real Oviedo       | 20.12 18:15 | Surge:1.258 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:29.50 | k_π:666   | 🔒 SABİT                      | ✅ AKTİF
+Tenerife - Real Oviedo       | 20.12 18:15 | Surge:1.275 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:29.50 | k_π:666   | 🔒 SABİT                      | ✅ AKTİF
 Celta Vigo - Atl Madrid      | 20.12 18:15 | Surge:1.274 | M1 (SNIPER)   | Yön:1/2 | 1/2:24.45 2/1:34.50 | k_π:3159  | 🔒 SABİT                      | ✅ AKTİF
 Genoa - Udinese              | 20.12 20:00 | Surge:1.283 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:30.50 | k_π:666   | 📊 1/2:34.5->34.5 | 2/1:30.0->30.5 | ✅ AKTİF
 S. Gijon - Leganes           | 20.12 20:30 | Surge:1.264 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.50 | k_π:12992 | 🔒 SABİT                      | ✅ AKTİF
 Getafe - Levante             | 20.12 20:30 | Surge:1.343 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:30.00 | k_π:666   | 🔒 SABİT                      | ✅ AKTİF
 Estrela - Maritimo           | 20.12 21:00 | Surge:1.306 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:25.50 | k_π:12992 | 🔒 SABİT                      | ✅ AKTİF
 Santa Clara - V. Guimaraes   | 20.12 23:30 | Surge:1.348 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.00 2/1:28.50 | k_π:2922  | 🔒 SABİT                      | ✅ AKTİF
-Mardin 1969 - Pendikspor     | 21.12 17:00 | Surge:1.281 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:25.50 | k_π:12992 | 🔒 SABİT                      | ✅ AKTİF
+Mardin 1969 - Pendikspor     | 21.12 17:00 | Surge:1.390 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:22.70 | k_π:13172 | 📊 1/2:34.5->34.5 | 2/1:25.5->22.7 | ⚠️ İMZA BOZULDU (PAS)
 
 📊 CANLI PERFORMANS KARNESİ (OTOMATİK SKOR & ROI TAKİBİ — Kayıt: gkok_performance_log.csv)
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
