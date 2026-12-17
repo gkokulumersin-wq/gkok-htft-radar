@@ -1032,7 +1032,7 @@
     "init_12": 34.5,
     "init_21": 20.35,
     "last_12": 34.5,
-    "last_21": 20.05,
+    "last_21": 19.8,
     "k_pi": 7958,
     "notified": false,
     "closing_notified": false,
@@ -1112,7 +1112,7 @@
     "init_12": 34.5,
     "init_21": 19.5,
     "last_12": 34.5,
-    "last_21": 19.7,
+    "last_21": 19.9,
     "k_pi": 7958,
     "notified": false,
     "closing_notified": false,
@@ -1191,12 +1191,12 @@
     "kickoff_ts": 1797537600.0,
     "init_12": 27.0,
     "init_21": 21.45,
-    "last_12": 27.0,
-    "last_21": 21.45,
+    "last_12": 26.5,
+    "last_21": 21.85,
     "k_pi": 1483,
     "notified": true,
     "closing_notified": false,
-    "pas_notified": false,
+    "pas_notified": true,
     "settled": false
   }
 }
