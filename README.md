@@ -4,7 +4,7 @@ Aşağıdaki tablo her taramada otomatik güncellenir. Anlık yenilemek için **
 
 ```text
 ============================================================================================================================================================
-🛰️  GKOK 2H-SURGE + π-ASAL v2 (CANLI PANO)  |  17.12.2026 16:41:03  |  Aktif İY/MS: 250 Maç
+🛰️  GKOK 2H-SURGE + π-ASAL v2 (CANLI PANO)  |  17.12.2026 17:28:26  |  Aktif İY/MS: 251 Maç
 ============================================================================================================================================================
 
 💎 MASA 0A: HİBRİT SNIPER (Surge <= 1.350 + 🔑 π-ASAL | Backtest: 1/10 — Tek Yön ROI %+148.5)
@@ -19,10 +19,9 @@ Albacete - Mallorca          | 20.12 16:00 | Surge:1.383 | 0B (★ ERKEN)  | Yö
 
 🎯 MASA 1: SNIPER BİLEŞİK (1.22-1.35 | <=6.80 | Ters>=24.45 | Backtest: 6/66 — +48.00 br / ROI %+72.7)
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
-Mardin 1969 - Sarıyer        | ⏰ 18 dk!    | Surge:1.271 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:24.45 | k_π:10625 | 🔒 SABİT                      | ✅ AKTİF
 Hellas Verona - Cremonese    | 18.12 22:30 | Surge:1.321 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:24.45 | k_π:10625 | 🔒 SABİT                      | ✅ AKTİF
 Cambridge - Stevenage        | 18.12 22:45 | Surge:1.226 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:28.50 | k_π:2922  | 🔒 SABİT                      | ✅ AKTİF
-W. Bromwich - Sheffield Utd  | 18.12 23:00 | Surge:1.246 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.00 | k_π:12992 | 🔒 SABİT                      | ✅ AKTİF
+W. Bromwich - Sheffield Utd  | 18.12 23:00 | Surge:1.259 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.00 | k_π:12992 | 🔒 SABİT                      | ✅ AKTİF
 Fukuoka - Shimizu            | 19.12 08:30 | Surge:1.268 | M1 (SNIPER)   | Yön:1/2 | 1/2:34.50 2/1:34.50 | k_π:8125  | 🔒 SABİT                      | ✅ AKTİF
 Sutton Utd - Kidderminster Harriers | 19.12 15:30 | Surge:1.281 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:27.00 | k_π:628   | 🔒 SABİT                      | ✅ AKTİF
 Northampton - Exeter City    | 19.12 15:30 | Surge:1.227 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:30.50 | k_π:666   | 🔒 SABİT                      | ✅ AKTİF
