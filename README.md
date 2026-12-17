@@ -4,11 +4,12 @@ Aşağıdaki tablo her taramada otomatik güncellenir. Anlık yenilemek için **
 
 ```text
 ============================================================================================================================================================
-🛰️  GKOK 2H-SURGE + π-ASAL v2 (CANLI PANO)  |  17.12.2026 21:16:43  |  Aktif İY/MS: 250 Maç
+🛰️  GKOK 2H-SURGE + π-ASAL v2 (CANLI PANO)  |  17.12.2026 22:03:16  |  Aktif İY/MS: 249 Maç
 ============================================================================================================================================================
 
 💎 MASA 0A: HİBRİT SNIPER (Surge <= 1.350 + 🔑 π-ASAL | Backtest: 1/10 — Tek Yön ROI %+148.5)
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
+Zalgiris Kaunas - Freiburg   | 17.12 23:00 | Surge:1.020 | 0A (★ ERKEN)  | Yön:1/2 | 1/2:26.50 2/1:34.50 | k_π:5623  | 🔒 SABİT                      | ✅ AKTİF
 Queen's Park - Raith Rovers  | 18.12 22:30 | Surge:1.143 | 0A (★ ERKEN)  | Yön:1/2 | 1/2:25.50 2/1:34.50 | k_π:5623  | 🔒 SABİT                      | ✅ AKTİF
 
 🔑 MASA 0B: HİBRİT GENİŞ EK (1.350 < Surge <= 1.405 + 🔑 π-ASAL | 0A+0B: 2/15 — Asim. ROI %+84.0)
@@ -20,7 +21,7 @@ Albacete - Mallorca          | 20.12 16:00 | Surge:1.383 | 0B (★ ERKEN)  | Yö
 🎯 MASA 1: SNIPER BİLEŞİK (1.22-1.35 | <=6.80 | Ters>=24.45 | Backtest: 6/66 — +48.00 br / ROI %+72.7)
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 Hellas Verona - Cremonese    | 18.12 22:30 | Surge:1.321 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:24.45 | k_π:10625 | 🔒 SABİT                      | ✅ AKTİF
-Cambridge - Stevenage        | 18.12 22:45 | Surge:1.226 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:28.50 | k_π:2922  | 🔒 SABİT                      | ✅ AKTİF
+Cambridge - Stevenage        | 18.12 22:45 | Surge:1.237 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:28.00 | k_π:2922  | 📊 1/2:34.5->34.5 | 2/1:28.5->28.0 | ✅ AKTİF
 W. Bromwich - Sheffield Utd  | 18.12 23:00 | Surge:1.259 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.00 | k_π:12992 | 🔒 SABİT                      | ✅ AKTİF
 Fukuoka - Shimizu            | 19.12 08:30 | Surge:1.268 | M1 (SNIPER)   | Yön:1/2 | 1/2:34.50 2/1:34.50 | k_π:8125  | 🔒 SABİT                      | ✅ AKTİF
 Sutton Utd - Kidderminster Harriers | 19.12 15:30 | Surge:1.281 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:27.00 | k_π:628   | 🔒 SABİT                      | ✅ AKTİF
@@ -30,7 +31,7 @@ Volos - APO Levadeiakos      | 19.12 18:00 | Surge:1.343 | M1 (SNIPER)   | Yön:
 Derby County - Lincoln City  | 19.12 18:00 | Surge:1.338 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:28.00 | k_π:2922  | 🔒 SABİT                      | ✅ AKTİF
 Wrexham - QPR                | 19.12 18:00 | Surge:1.310 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:28.50 | k_π:2922  | 🔒 SABİT                      | ✅ AKTİF
 Valencia - Espanyol          | 19.12 18:15 | Surge:1.306 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:27.50 | k_π:2922  | 🔒 SABİT                      | ✅ AKTİF
-F. Karagümrük - Bodrum FK    | 19.12 19:00 | Surge:1.353 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:24.45 | k_π:10625 | 🔒 SABİT                      | ⚠️ İMZA BOZULDU (PAS)
+F. Karagümrük - Bodrum FK    | 19.12 19:00 | Surge:1.372 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:24.00 | k_π:10625 | 📊 1/2:34.5->34.5 | 2/1:24.45->24.0 | ⚠️ İMZA BOZULDU (PAS)
 Empoli - Sampdoria           | 19.12 19:15 | Surge:1.347 | M1 (SNIPER)   | Yön:1/2 | 1/2:28.00 2/1:34.50 | k_π:1090  | 🔒 SABİT                      | ✅ AKTİF
 AE Kifisia - Atromitos       | 19.12 21:00 | Surge:1.331 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.50 | k_π:12992 | 🔒 SABİT                      | ✅ AKTİF
 Arouca - Casa Pia            | 19.12 23:30 | Surge:1.261 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:24.45 | k_π:10625 | 🔒 SABİT                      | ✅ AKTİF
@@ -38,16 +39,17 @@ Torino - Cagliari            | 20.12 17:00 | Surge:1.276 | M1 (SNIPER)   | Yön:
 Nottingham F. - Everton      | 20.12 17:00 | Surge:1.320 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:27.00 | k_π:628   | 🔒 SABİT                      | ✅ AKTİF
 Tenerife - Real Oviedo       | 20.12 18:15 | Surge:1.258 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:29.50 | k_π:666   | 🔒 SABİT                      | ✅ AKTİF
 Celta Vigo - Atl Madrid      | 20.12 18:15 | Surge:1.274 | M1 (SNIPER)   | Yön:1/2 | 1/2:24.45 2/1:34.50 | k_π:3159  | 🔒 SABİT                      | ✅ AKTİF
-Genoa - Udinese              | 20.12 20:00 | Surge:1.280 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:30.50 | k_π:666   | 📊 1/2:34.5->34.5 | 2/1:30.0->30.5 | ✅ AKTİF
+Genoa - Udinese              | 20.12 20:00 | Surge:1.285 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:30.50 | k_π:666   | 📊 1/2:34.5->34.5 | 2/1:30.0->30.5 | ✅ AKTİF
 S. Gijon - Leganes           | 20.12 20:30 | Surge:1.264 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.50 | k_π:12992 | 🔒 SABİT                      | ✅ AKTİF
 Getafe - Levante             | 20.12 20:30 | Surge:1.343 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:30.00 | k_π:666   | 🔒 SABİT                      | ✅ AKTİF
 Estrela - Maritimo           | 20.12 21:00 | Surge:1.306 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:25.50 | k_π:12992 | 🔒 SABİT                      | ✅ AKTİF
 Santa Clara - V. Guimaraes   | 20.12 23:30 | Surge:1.348 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.00 2/1:28.50 | k_π:2922  | 🔒 SABİT                      | ✅ AKTİF
+Mardin 1969 - Pendikspor     | 21.12 17:00 | Surge:1.281 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:25.50 | k_π:12992 | 🔒 SABİT                      | ✅ AKTİF
 
 📊 CANLI PERFORMANS KARNESİ (OTOMATİK SKOR & ROI TAKİBİ — Kayıt: gkok_performance_log.csv)
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
-   MASA 0A (Sniper+Asal)    | Kayıtlı: 1   | Biten: 0   | İsabet: 0   | Başarı: %  0.0 | Net Kâr:   +0.00 br | ROI: %  +0.0
+   MASA 0A (Sniper+Asal)    | Kayıtlı: 2   | Biten: 0   | İsabet: 0   | Başarı: %  0.0 | Net Kâr:   +0.00 br | ROI: %  +0.0
    MASA 0B (Geniş+Asal)     | Kayıtlı: 3   | Biten: 0   | İsabet: 0   | Başarı: %  0.0 | Net Kâr:   +0.00 br | ROI: %  +0.0
-   MASA 1  (Sniper Bileş)   | Kayıtlı: 25  | Biten: 0   | İsabet: 0   | Başarı: %  0.0 | Net Kâr:   +0.00 br | ROI: %  +0.0
+   MASA 1  (Sniper Bileş)   | Kayıtlı: 26  | Biten: 0   | İsabet: 0   | Başarı: %  0.0 | Net Kâr:   +0.00 br | ROI: %  +0.0
 ============================================================================================================================================================
 ```
