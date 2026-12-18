@@ -4,7 +4,7 @@ Aşağıdaki tablo her taramada otomatik güncellenir. Anlık yenilemek için **
 
 ```text
 ============================================================================================================================================================
-🛰️  GKOK 2H-SURGE + π-ASAL v2 (CANLI PANO)  |  18.12.2026 13:45:53  |  Aktif İY/MS: 233 Maç
+🛰️  GKOK 2H-SURGE + π-ASAL v2 (CANLI PANO)  |  18.12.2026 14:21:29  |  Aktif İY/MS: 233 Maç
 ============================================================================================================================================================
 
 💎 MASA 0A: HİBRİT SNIPER (Surge <= 1.350 + 🔑 π-ASAL | Backtest: 1/10 — Tek Yön ROI %+148.5)
@@ -36,7 +36,7 @@ Empoli - Sampdoria           | 19.12 19:15 | Surge:1.329 | M1 (SNIPER)   | Yön:
 AE Kifisia - Atromitos       | 19.12 21:00 | Surge:1.329 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.50 | k_π:12992 | 🔒 SABİT                      | ✅ AKTİF
 Arouca - Casa Pia            | 19.12 23:30 | Surge:1.227 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:25.50 | k_π:12992 | 📊 1/2:34.5->34.5 | 2/1:24.45->25.5 | ✅ AKTİF
 Torino - Cagliari            | 20.12 17:00 | Surge:1.267 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:27.00 | k_π:628   | 🔒 SABİT                      | ✅ AKTİF
-Nottingham F. - Everton      | 20.12 17:00 | Surge:1.337 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.50 | k_π:12992 | 📊 1/2:34.5->34.5 | 2/1:27.0->26.5 | ✅ AKTİF
+Nottingham F. - Everton      | 20.12 17:00 | Surge:1.327 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:27.00 | k_π:628   | 🔒 SABİT                      | ✅ AKTİF
 Tenerife - Real Oviedo       | 20.12 18:15 | Surge:1.275 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:29.50 | k_π:666   | 🔒 SABİT                      | ✅ AKTİF
 Celta Vigo - Atl Madrid      | 20.12 18:15 | Surge:1.278 | M1 (SNIPER)   | Yön:1/2 | 1/2:24.45 2/1:34.50 | k_π:3159  | 🔒 SABİT                      | ✅ AKTİF
 N. Madeira - Moreirense      | 20.12 18:30 | Surge:1.344 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:32.00 | k_π:4302  | 🔒 SABİT                      | ✅ AKTİF
