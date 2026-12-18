@@ -4,7 +4,7 @@ Aşağıdaki tablo her taramada otomatik güncellenir. Anlık yenilemek için **
 
 ```text
 ============================================================================================================================================================
-🛰️  GKOK 2H-SURGE + π-ASAL v2 (CANLI PANO)  |  18.12.2026 19:20:33  |  Aktif İY/MS: 232 Maç
+🛰️  GKOK 2H-SURGE + π-ASAL v2 (CANLI PANO)  |  18.12.2026 19:56:25  |  Aktif İY/MS: 232 Maç
 ============================================================================================================================================================
 
 💎 MASA 0A: HİBRİT SNIPER (Surge <= 1.350 + 🔑 π-ASAL | Backtest: 1/10 — Tek Yön ROI %+148.5)
@@ -21,7 +21,7 @@ Albacete - Mallorca          | 20.12 16:00 | Surge:1.383 | 0B (★ ERKEN)  | Yö
 🎯 MASA 1: SNIPER BİLEŞİK (1.22-1.35 | <=6.80 | Ters>=24.45 | Backtest: 6/66 — +48.00 br / ROI %+72.7)
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 Hellas Verona - Cremonese    | 18.12 22:30 | Surge:1.301 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:23.60 | k_π:10625 | 📊 1/2:34.5->34.5 | 2/1:24.45->23.6 | ⚠️ İMZA BOZULDU (PAS)
-Cambridge - Stevenage        | 18.12 22:45 | Surge:1.275 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:28.00 | k_π:2922  | 📊 1/2:34.5->34.5 | 2/1:28.5->28.0 | ✅ AKTİF
+Cambridge - Stevenage        | 18.12 22:45 | Surge:1.291 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:28.50 | k_π:2922  | 🔒 SABİT                      | ✅ AKTİF
 W. Bromwich - Sheffield Utd  | 18.12 23:00 | Surge:1.292 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:27.50 | k_π:2922  | 📊 1/2:34.5->34.5 | 2/1:26.0->27.5 | ✅ AKTİF
 Fukuoka - Shimizu            | 19.12 08:30 | Surge:1.268 | M1 (SNIPER)   | Yön:1/2 | 1/2:34.50 2/1:34.50 | k_π:8125  | 🔒 SABİT                      | ✅ AKTİF
 Sutton Utd - Kidderminster Harriers | 19.12 15:30 | Surge:1.234 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.00 | k_π:12992 | 📊 1/2:34.5->34.5 | 2/1:27.0->26.0 | ✅ AKTİF
@@ -37,9 +37,9 @@ Empoli - Sampdoria           | 19.12 19:15 | Surge:1.329 | M1 (SNIPER)   | Yön:
 AE Kifisia - Atromitos       | 19.12 21:00 | Surge:1.331 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.50 | k_π:12992 | 🔒 SABİT                      | ✅ AKTİF
 Arouca - Casa Pia            | 19.12 23:30 | Surge:1.216 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.50 | k_π:12992 | 📊 1/2:34.5->34.5 | 2/1:24.45->26.5 | ⚠️ İMZA BOZULDU (PAS)
 Torino - Cagliari            | 20.12 17:00 | Surge:1.264 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.50 | k_π:12992 | 📊 1/2:34.5->34.5 | 2/1:27.0->26.5 | ✅ AKTİF
-Nottingham F. - Everton      | 20.12 17:00 | Surge:1.340 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.50 | k_π:12992 | 📊 1/2:34.5->34.5 | 2/1:27.0->26.5 | ✅ AKTİF
+Nottingham F. - Everton      | 20.12 17:00 | Surge:1.323 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.50 | k_π:12992 | 📊 1/2:34.5->34.5 | 2/1:27.0->26.5 | ✅ AKTİF
 Tenerife - Real Oviedo       | 20.12 18:15 | Surge:1.288 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:30.00 | k_π:666   | 📊 1/2:34.5->34.5 | 2/1:29.5->30.0 | ✅ AKTİF
-Celta Vigo - Atl Madrid      | 20.12 18:15 | Surge:1.285 | M1 (SNIPER)   | Yön:1/2 | 1/2:24.45 2/1:34.50 | k_π:3159  | 🔒 SABİT                      | ✅ AKTİF
+Celta Vigo - Atl Madrid      | 20.12 18:15 | Surge:1.294 | M1 (SNIPER)   | Yön:1/2 | 1/2:24.45 2/1:34.50 | k_π:3159  | 🔒 SABİT                      | ✅ AKTİF
 N. Madeira - Moreirense      | 20.12 18:30 | Surge:1.344 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:32.00 | k_π:4302  | 🔒 SABİT                      | ✅ AKTİF
 Genoa - Udinese              | 20.12 20:00 | Surge:1.270 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:31.00 | k_π:5231  | 📊 1/2:34.5->34.5 | 2/1:30.0->31.0 | ✅ AKTİF
 S. Gijon - Leganes           | 20.12 20:30 | Surge:1.264 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.50 | k_π:12992 | 🔒 SABİT                      | ✅ AKTİF
