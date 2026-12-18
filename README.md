@@ -4,7 +4,7 @@ Aşağıdaki tablo her taramada otomatik güncellenir. Anlık yenilemek için **
 
 ```text
 ============================================================================================================================================================
-🛰️  GKOK 2H-SURGE + π-ASAL v2 (CANLI PANO)  |  18.12.2026 08:56:15  |  Aktif İY/MS: 232 Maç
+🛰️  GKOK 2H-SURGE + π-ASAL v2 (CANLI PANO)  |  18.12.2026 09:39:04  |  Aktif İY/MS: 233 Maç
 ============================================================================================================================================================
 
 💎 MASA 0A: HİBRİT SNIPER (Surge <= 1.350 + 🔑 π-ASAL | Backtest: 1/10 — Tek Yön ROI %+148.5)
@@ -23,9 +23,9 @@ Hellas Verona - Cremonese    | 18.12 22:30 | Surge:1.321 | M1 (SNIPER)   | Yön:
 Cambridge - Stevenage        | 18.12 22:45 | Surge:1.266 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:28.00 | k_π:2922  | 📊 1/2:34.5->34.5 | 2/1:28.5->28.0 | ✅ AKTİF
 W. Bromwich - Sheffield Utd  | 18.12 23:00 | Surge:1.313 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:27.00 | k_π:628   | 📊 1/2:34.5->34.5 | 2/1:26.0->27.0 | ✅ AKTİF
 Fukuoka - Shimizu            | 19.12 08:30 | Surge:1.268 | M1 (SNIPER)   | Yön:1/2 | 1/2:34.50 2/1:34.50 | k_π:8125  | 🔒 SABİT                      | ✅ AKTİF
-Sutton Utd - Kidderminster Harriers | 19.12 15:30 | Surge:1.281 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:27.00 | k_π:628   | 🔒 SABİT                      | ✅ AKTİF
+Sutton Utd - Kidderminster Harriers | 19.12 15:30 | Surge:1.262 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.50 | k_π:12992 | 📊 1/2:34.5->34.5 | 2/1:27.0->26.5 | ✅ AKTİF
 Northampton - Exeter City    | 19.12 15:30 | Surge:1.227 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:30.50 | k_π:666   | 🔒 SABİT                      | ✅ AKTİF
-CE Sabadell - Las Palmas     | 19.12 16:00 | Surge:1.240 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.50 | k_π:12992 | 🔒 SABİT                      | ✅ AKTİF
+CE Sabadell - Las Palmas     | 19.12 16:00 | Surge:1.250 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.00 | k_π:12992 | 📊 1/2:34.5->34.5 | 2/1:26.5->26.0 | ✅ AKTİF
 Volos - APO Levadeiakos      | 19.12 18:00 | Surge:1.343 | M1 (SNIPER)   | Yön:1/2 | 1/2:30.00 2/1:34.00 | k_π:7326  | 🔒 SABİT                      | ✅ AKTİF
 Derby County - Lincoln City  | 19.12 18:00 | Surge:1.338 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:28.00 | k_π:2922  | 🔒 SABİT                      | ✅ AKTİF
 Wrexham - QPR                | 19.12 18:00 | Surge:1.310 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:28.50 | k_π:2922  | 🔒 SABİT                      | ✅ AKTİF
