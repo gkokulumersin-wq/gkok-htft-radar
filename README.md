@@ -4,7 +4,7 @@ Aşağıdaki tablo her taramada otomatik güncellenir. Anlık yenilemek için **
 
 ```text
 ============================================================================================================================================================
-🛰️  GKOK 2H-SURGE + π-ASAL v2 (CANLI PANO)  |  19.12.2026 00:41:01  |  Aktif İY/MS: 207 Maç
+🛰️  GKOK 2H-SURGE + π-ASAL v2 (CANLI PANO)  |  19.12.2026 01:12:51  |  Aktif İY/MS: 207 Maç
 ============================================================================================================================================================
 
 💎 MASA 0A: HİBRİT SNIPER (Surge <= 1.350 + 🔑 π-ASAL | Backtest: 1/10 — Tek Yön ROI %+148.5)
@@ -24,7 +24,7 @@ Fukuoka - Shimizu            | 19.12 08:30 | Surge:1.268 | M1 (SNIPER)   | Yön:
 Sutton Utd - Kidderminster Harriers | 19.12 15:30 | Surge:1.228 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:25.50 | k_π:12992 | 📊 1/2:34.5->34.5 | 2/1:27.0->25.5 | ✅ AKTİF
 Northampton - Exeter City    | 19.12 15:30 | Surge:1.227 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:30.50 | k_π:666   | 🔒 SABİT                      | ✅ AKTİF
 CE Sabadell - Las Palmas     | 19.12 16:00 | Surge:1.251 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.00 | k_π:12992 | 📊 1/2:34.5->34.5 | 2/1:26.5->26.0 | ✅ AKTİF
-Carrarese C. 1908 - AS Avellino 1912 | 19.12 17:00 | Surge:1.344 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:27.50 | k_π:2922  | 🔒 SABİT                      | ✅ AKTİF
+Carrarese C. 1908 - AS Avellino 1912 | 19.12 17:00 | Surge:1.342 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:27.50 | k_π:2922  | 🔒 SABİT                      | ✅ AKTİF
 Volos - APO Levadeiakos      | 19.12 18:00 | Surge:1.332 | M1 (SNIPER)   | Yön:1/2 | 1/2:30.00 2/1:34.50 | k_π:7326  | 📊 1/2:30.0->30.0 | 2/1:34.0->34.5 | ✅ AKTİF
 Derby County - Lincoln City  | 19.12 18:00 | Surge:1.375 | M1 (SNIPER)   | Yön:2/1 | 1/2:33.00 2/1:28.50 | k_π:10524 | 📊 1/2:34.5->33.0 | 2/1:28.0->28.5 | ⚠️ İMZA BOZULDU (PAS)
 Wrexham - QPR                | 19.12 18:00 | Surge:1.330 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:29.00 | k_π:21669 | 📊 1/2:34.5->34.5 | 2/1:28.5->29.0 | ✅ AKTİF
