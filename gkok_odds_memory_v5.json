@@ -163,7 +163,7 @@
     "last_21": 34.5,
     "k_pi": 1090,
     "notified": true,
-    "closing_notified": false,
+    "closing_notified": true,
     "pas_notified": false,
     "settled": false
   },
@@ -879,6 +879,27 @@
     "notified": true,
     "closing_notified": true,
     "pas_notified": true,
+    "settled": false
+  },
+  "3391912": {
+    "title": "Ascoli - Modena",
+    "home": "Ascoli",
+    "away": "Modena",
+    "mesa": "MASA0B_WIDE_ASAL",
+    "grade": "0B (★ ERKEN)",
+    "direction": "1/2",
+    "surge": 1.4029,
+    "first_seen": "19.12 18:47",
+    "kickoff_str": "19.12 21:30",
+    "kickoff_ts": 1797705000.0,
+    "init_12": 25.5,
+    "init_21": 33.0,
+    "last_12": 25.5,
+    "last_21": 33.0,
+    "k_pi": 11789,
+    "notified": true,
+    "closing_notified": false,
+    "pas_notified": false,
     "settled": false
   }
 }
