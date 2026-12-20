@@ -4,7 +4,7 @@ Aşağıdaki tablo her taramada otomatik güncellenir. Anlık yenilemek için **
 
 ```text
 ============================================================================================================================================================
-🛰️  GKOK 2H-SURGE + π-ASAL v2 (CANLI PANO)  |  20.12.2026 23:00:17  |  Aktif İY/MS: 11 Maç
+🛰️  GKOK 2H-SURGE + π-ASAL v2 (CANLI PANO)  |  20.12.2026 23:48:45  |  Aktif İY/MS: 10 Maç
 ============================================================================================================================================================
 
 💎 MASA 0A: HİBRİT SNIPER (Surge <= 1.350 + 🔑 π-ASAL | Backtest: 1/10 — Tek Yön ROI %+148.5)
@@ -15,7 +15,6 @@ Aşağıdaki tablo her taramada otomatik güncellenir. Anlık yenilemek için **
 
 🎯 MASA 1: SNIPER BİLEŞİK (1.22-1.35 | <=6.80 | Ters>=24.45 | Backtest: 6/66 — +48.00 br / ROI %+72.7)
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
-Santa Clara - V. Guimaraes   | ⏰ 29 dk!    | Surge:1.381 | M1 (SNIPER)   | Yön:2/1 | 1/2:33.00 2/1:31.00 | k_π:8828  | 📊 1/2:34.0->33.0 | 2/1:28.5->31.0 | ⚠️ İMZA BOZULDU (PAS)
 Mardin 1969 - Pendikspor     | 21.12 17:00 | Surge:1.376 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:22.30 | k_π:2370  | 📊 1/2:34.5->34.5 | 2/1:25.5->22.3 | ⚠️ İMZA BOZULDU (PAS)
 
 📊 CANLI PERFORMANS KARNESİ (OTOMATİK SKOR & ROI TAKİBİ — Kayıt: gkok_performance_log.csv)
