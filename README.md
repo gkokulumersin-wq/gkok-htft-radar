@@ -4,7 +4,7 @@ Aşağıdaki tablo her taramada otomatik güncellenir. Anlık yenilemek için **
 
 ```text
 ============================================================================================================================================================
-🛰️  GKOK 2H-SURGE + π-ASAL v2 (CANLI PANO)  |  20.12.2026 18:10:35  |  Aktif İY/MS: 43 Maç
+🛰️  GKOK 2H-SURGE + π-ASAL v2 (CANLI PANO)  |  20.12.2026 18:44:31  |  Aktif İY/MS: 36 Maç
 ============================================================================================================================================================
 
 💎 MASA 0A: HİBRİT SNIPER (Surge <= 1.350 + 🔑 π-ASAL | Backtest: 1/10 — Tek Yön ROI %+148.5)
@@ -15,22 +15,20 @@ Aşağıdaki tablo her taramada otomatik güncellenir. Anlık yenilemek için **
 
 🎯 MASA 1: SNIPER BİLEŞİK (1.22-1.35 | <=6.80 | Ters>=24.45 | Backtest: 6/66 — +48.00 br / ROI %+72.7)
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
-Tenerife - Real Oviedo       | ⏰ 4 dk!     | Surge:1.285 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:31.00 | k_π:5231  | 📊 1/2:34.5->34.5 | 2/1:29.5->31.0 | ✅ AKTİF
-Celta Vigo - Atl Madrid      | ⏰ 4 dk!     | Surge:1.214 | M1 (SNIPER)   | Yön:1/2 | 1/2:27.50 2/1:34.50 | k_π:1090  | 📊 1/2:24.45->27.5 | 2/1:34.5->34.5 | ⚠️ İMZA BOZULDU (PAS)
-N. Madeira - Moreirense      | ⏰ 19 dk!    | Surge:1.283 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:32.50 | k_π:4302  | 📊 1/2:34.5->34.5 | 2/1:32.0->32.5 | ✅ AKTİF
-Ofi Crete - PAE PS Kalamata  | 20.12 19:30 | Surge:1.189 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.00 | k_π:12992 | 📊 1/2:34.5->34.5 | 2/1:24.45->26.0 | ⚠️ İMZA BOZULDU (PAS)
-Genoa - Udinese              | 20.12 20:00 | Surge:1.253 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:31.00 | k_π:5231  | 📊 1/2:34.5->34.5 | 2/1:30.0->31.0 | ✅ AKTİF
-Aris - Aek                   | 20.12 20:30 | Surge:1.212 | M1 (SNIPER)   | Yön:1/2 | 1/2:25.50 2/1:34.50 | k_π:5623  | 📊 1/2:24.45->25.5 | 2/1:34.5->34.5 | ✅ AKTİF
-S. Gijon - Leganes           | 20.12 20:30 | Surge:1.206 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.50 | k_π:12992 | 🔒 SABİT                      | ⚠️ İMZA BOZULDU (PAS)
-Getafe - Levante             | 20.12 20:30 | Surge:1.406 | M1 (SNIPER)   | Yön:2/1 | 1/2:33.00 2/1:28.50 | k_π:10524 | 📊 1/2:34.5->33.0 | 2/1:30.0->28.5 | ⚠️ İMZA BOZULDU (PAS)
+Wiliete SC - Nouadhibou      | ⏰ 15 dk!    | Surge:1.220 | M1 (SNIPER)   | Yön:1/2 | 1/2:34.50 2/1:34.50 | k_π:8125  | 🔒 SABİT                      | ✅ AKTİF
+Ofi Crete - PAE PS Kalamata  | ⏰ 45 dk!    | Surge:1.212 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:25.50 | k_π:12992 | 📊 1/2:34.5->34.5 | 2/1:24.45->25.5 | ⚠️ İMZA BOZULDU (PAS)
+Genoa - Udinese              | 20.12 20:00 | Surge:1.274 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:30.00 | k_π:666   | 🔒 SABİT                      | ✅ AKTİF
+Aris - Aek                   | 20.12 20:30 | Surge:1.211 | M1 (SNIPER)   | Yön:1/2 | 1/2:25.50 2/1:34.50 | k_π:5623  | 📊 1/2:24.45->25.5 | 2/1:34.5->34.5 | ✅ AKTİF
+S. Gijon - Leganes           | 20.12 20:30 | Surge:1.205 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.00 | k_π:12992 | 📊 1/2:34.5->34.5 | 2/1:26.5->26.0 | ⚠️ İMZA BOZULDU (PAS)
+Getafe - Levante             | 20.12 20:30 | Surge:1.382 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:27.50 | k_π:2922  | 📊 1/2:34.5->34.5 | 2/1:30.0->27.5 | ⚠️ İMZA BOZULDU (PAS)
 Estrela - Maritimo           | 20.12 21:00 | Surge:1.307 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:27.50 | k_π:2922  | 📊 1/2:34.5->34.5 | 2/1:25.5->27.5 | ✅ AKTİF
-Santa Clara - V. Guimaraes   | 20.12 23:30 | Surge:1.362 | M1 (SNIPER)   | Yön:2/1 | 1/2:33.50 2/1:31.50 | k_π:4302  | 📊 1/2:34.0->33.5 | 2/1:28.5->31.5 | ⚠️ İMZA BOZULDU (PAS)
+Santa Clara - V. Guimaraes   | 20.12 23:30 | Surge:1.381 | M1 (SNIPER)   | Yön:2/1 | 1/2:33.00 2/1:31.00 | k_π:8828  | 📊 1/2:34.0->33.0 | 2/1:28.5->31.0 | ⚠️ İMZA BOZULDU (PAS)
 Mardin 1969 - Pendikspor     | 21.12 17:00 | Surge:1.376 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:22.30 | k_π:2370  | 📊 1/2:34.5->34.5 | 2/1:25.5->22.3 | ⚠️ İMZA BOZULDU (PAS)
 
 📊 CANLI PERFORMANS KARNESİ (OTOMATİK SKOR & ROI TAKİBİ — Kayıt: gkok_performance_log.csv)
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
    MASA 0A (Sniper+Asal)    | Kayıtlı: 5   | Biten: 0   | İsabet: 0   | Başarı: %  0.0 | Net Kâr:   +0.00 br | ROI: %  +0.0
    MASA 0B (Geniş+Asal)     | Kayıtlı: 7   | Biten: 0   | İsabet: 0   | Başarı: %  0.0 | Net Kâr:   +0.00 br | ROI: %  +0.0
-   MASA 1  (Sniper Bileş)   | Kayıtlı: 36  | Biten: 0   | İsabet: 0   | Başarı: %  0.0 | Net Kâr:   +0.00 br | ROI: %  +0.0
+   MASA 1  (Sniper Bileş)   | Kayıtlı: 37  | Biten: 0   | İsabet: 0   | Başarı: %  0.0 | Net Kâr:   +0.00 br | ROI: %  +0.0
 ============================================================================================================================================================
 ```
