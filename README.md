@@ -4,7 +4,7 @@ Aşağıdaki tablo her taramada otomatik güncellenir. Anlık yenilemek için **
 
 ```text
 ============================================================================================================================================================
-🛰️  GKOK 2H-SURGE + π-ASAL v2 (CANLI PANO)  |  20.12.2026 04:25:07  |  Aktif İY/MS: 74 Maç
+🛰️  GKOK 2H-SURGE + π-ASAL v2 (CANLI PANO)  |  20.12.2026 05:00:34  |  Aktif İY/MS: 74 Maç
 ============================================================================================================================================================
 
 💎 MASA 0A: HİBRİT SNIPER (Surge <= 1.350 + 🔑 π-ASAL | Backtest: 1/10 — Tek Yön ROI %+148.5)
@@ -19,7 +19,7 @@ Albacete - Mallorca          | 20.12 16:00 | Surge:1.426 | 0B (★ ERKEN)  | Yö
 Torino - Cagliari            | 20.12 17:00 | Surge:1.281 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:27.00 | k_π:628   | 🔒 SABİT                      | ✅ AKTİF
 Nottingham F. - Everton      | 20.12 17:00 | Surge:1.327 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:27.00 | k_π:628   | 🔒 SABİT                      | ✅ AKTİF
 Tenerife - Real Oviedo       | 20.12 18:15 | Surge:1.305 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:31.50 | k_π:4302  | 📊 1/2:34.5->34.5 | 2/1:29.5->31.5 | ✅ AKTİF
-Celta Vigo - Atl Madrid      | 20.12 18:15 | Surge:1.326 | M1 (SNIPER)   | Yön:1/2 | 1/2:25.50 2/1:34.50 | k_π:5623  | 📊 1/2:24.45->25.5 | 2/1:34.5->34.5 | ✅ AKTİF
+Celta Vigo - Atl Madrid      | 20.12 18:15 | Surge:1.315 | M1 (SNIPER)   | Yön:1/2 | 1/2:26.00 2/1:34.50 | k_π:5623  | 📊 1/2:24.45->26.0 | 2/1:34.5->34.5 | ✅ AKTİF
 N. Madeira - Moreirense      | 20.12 18:30 | Surge:1.297 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:33.00 | k_π:10694 | 📊 1/2:34.5->34.5 | 2/1:32.0->33.0 | ✅ AKTİF
 Genoa - Udinese              | 20.12 20:00 | Surge:1.270 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:31.50 | k_π:4302  | 📊 1/2:34.5->34.5 | 2/1:30.0->31.5 | ✅ AKTİF
 S. Gijon - Leganes           | 20.12 20:30 | Surge:1.264 | M1 (SNIPER)   | Yön:2/1 | 1/2:34.50 2/1:26.50 | k_π:12992 | 🔒 SABİT                      | ✅ AKTİF
