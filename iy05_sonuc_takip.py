@@ -1,0 +1,671 @@
+import csv
+import json
+import os
+import re
+import time
+from datetime import datetime, timedelta, timezone
+from difflib import SequenceMatcher
+import requests
+
+# ── AYARLAR ───────────────────────────────────────────────────────────────────
+SOURCE_REPO = os.getenv("SOURCE_REPO", "strouch/Oran-analiz").strip()
+SOURCE_BRANCH = os.getenv("SOURCE_BRANCH", "main").strip()
+SCAN_LOG_FILE = os.getenv("SCAN_LOG_FILE", "data/iy05_tarama_kayit.json").strip()
+OUT_JSON_FILE = os.getenv("OUT_JSON_FILE", "data/iy05_sonuc_log.json").strip()
+OUT_CSV_FILE = os.getenv("OUT_CSV_FILE", "data/iy05_sonuc_log.csv").strip()
+RESULTS_HTML_FILE = os.getenv("RESULTS_HTML_FILE", "docs/sonuclar.html").strip()
+USE_ARCHIVE_FALLBACK = os.getenv("USE_ARCHIVE_FALLBACK", "true").lower() == "true"
+MAX_LOOKBACK_DAYS = int(os.getenv("MAX_LOOKBACK_DAYS", "14"))
+
+TR_TZ = timezone(timedelta(hours=3))
+_TR_MAP = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
+SESSION = requests.Session()
+
+
+def _norm_team(name):
+    s = str(name or "").translate(_TR_MAP).lower()
+    s = re.sub(r"[^a-z0-9\s]", " ", s)
+    s = re.sub(
+        r"\b(fc|cf|sc|fk|sk|ac|as|cd|ca|rc|sv|vfl|vfb|tsv|afc|bk|ik|if|ifk|nk|hjk|ks|ss|us|ud|sd|ad|kv)\b",
+        " ",
+        s,
+    )
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _team_flags(name):
+    s = str(name or "").translate(_TR_MAP).lower()
+    flags = set()
+    if re.search(r"\b(u\d{2}|gencler|youth|akademi)\b", s):
+        flags.add("YOUTH")
+    if re.search(r"\b(kadin|women|ladies|\bw\b|\(k\)|\(w\)|femenino|feminin)\b", s):
+        flags.add("WOMEN")
+    if re.search(r"\b(res|rezerv|reserve|ii|b)\b", s):
+        flags.add("RES")
+    return frozenset(flags)
+
+
+def _name_sim(a, b):
+    if not a or not b:
+        return 0.0
+    if a == b:
+        return 1.0
+    return SequenceMatcher(None, a, b).ratio()
+
+
+def _split_title(title):
+    parts = re.split(r"\s+[-–]\s+", str(title or "").strip(), maxsplit=1)
+    if len(parts) == 2:
+        return parts[0].strip(), parts[1].strip()
+    return str(title or "").strip(), ""
+
+
+def _parse_score_pair(val):
+    if val is None or isinstance(val, bool):
+        return None
+    if isinstance(val, (list, tuple)) and len(val) == 2:
+        try:
+            return int(val[0]), int(val[1])
+        except (TypeError, ValueError):
+            return None
+    s = str(val).strip()
+    if not s or "/" in s:
+        return None
+    m = re.fullmatch(r"(\d{1,2})\s*[-:]\s*(\d{1,2})", s)
+    if m:
+        return int(m.group(1)), int(m.group(2))
+    return None
+
+
+def _fmt_score(pair):
+    return f"{pair[0]}-{pair[1]}" if pair else ""
+
+
+def _calc_iy05(iy_str, ms_str):
+    iy_p = _parse_score_pair(iy_str)
+    ms_p = _parse_score_pair(ms_str)
+    if not iy_p:
+        return "", ""
+    iy_ust = 1 if (iy_p[0] + iy_p[1]) >= 1 else 0
+    sonuc = "Üst ✅" if iy_ust else "0-0 ❌"
+    return sonuc, iy_ust
+
+
+def _extract_scores_from_mds(mx):
+    if not isinstance(mx, dict):
+        return "", ""
+    mds = mx.get("mds")
+    if not isinstance(mds, dict):
+        return "", ""
+
+    durum = str(mds.get("d") or "").strip().lower()
+    kutu = str(mds.get("kutu") or "").strip().upper()
+    if durum != "post":
+        return "", ""
+    if kutu and kutu != "MS":
+        return "", ""
+
+    iy_p = _parse_score_pair(mds.get("iy"))
+    ms_p = _parse_score_pair(mds.get("s"))
+
+    if not (iy_p and ms_p) and isinstance(mx.get("olay"), dict):
+        olay = mx["olay"]
+        iy_p = iy_p or _parse_score_pair(olay.get("iy"))
+        ms_p = ms_p or _parse_score_pair(olay.get("s"))
+
+    return _fmt_score(iy_p), _fmt_score(ms_p)
+
+
+def _extract_scores_from_dict(mx):
+    if not isinstance(mx, dict):
+        return "", ""
+    pools = [mx]
+    for sub_k in ("ek", "sonuc", "result", "skor", "score", "macSonucu"):
+        sub = mx.get(sub_k)
+        if isinstance(sub, dict):
+            pools.append(sub)
+
+    iy_keys = ("iy", "iy_skor", "iySkor", "ht", "ht_score", "htScore", "firstHalf", "ilkYari", "ilkyari")
+    ms_keys = ("ms", "ms_skor", "msSkor", "ft", "ft_score", "ftScore", "final", "skor", "score", "macSonucu", "fullTime")
+
+    iy_p = None
+    ms_p = None
+    for d in pools:
+        if iy_p is None:
+            for k in iy_keys:
+                p = _parse_score_pair(d.get(k))
+                if p:
+                    iy_p = p
+                    break
+        if ms_p is None:
+            for k in ms_keys:
+                p = _parse_score_pair(d.get(k))
+                if p:
+                    ms_p = p
+                    break
+
+    if not (iy_p and ms_p):
+        for d in pools:
+            for k in ("skor", "score", "sonuc", "result", "ft", "ms"):
+                raw = str(d.get(k) or "").strip()
+                m = re.search(
+                    r"(\d{1,2}\s*[-:]\s*\d{1,2})\s*\(\s*(?:(?:[İIıi][Yy]|HT)\s*)?(\d{1,2}\s*[-:]\s*\d{1,2})\s*\)",
+                    raw,
+                )
+                if m:
+                    ms_p = ms_p or _parse_score_pair(m.group(1))
+                    iy_p = iy_p or _parse_score_pair(m.group(2))
+                    break
+
+    return _fmt_score(iy_p), _fmt_score(ms_p)
+
+
+def github_get_text(path):
+    raw_url = f"https://raw.githubusercontent.com/{SOURCE_REPO}/{SOURCE_BRANCH}/{path}"
+    try:
+        r = SESSION.get(
+            raw_url,
+            params={"t": int(time.time())},
+            headers={"Cache-Control": "no-cache", "User-Agent": "Mozilla/5.0"},
+            timeout=30,
+        )
+        if r.ok:
+            return r.text
+    except requests.RequestException:
+        pass
+    api_url = f"https://api.github.com/repos/{SOURCE_REPO}/contents/{path}?ref={SOURCE_BRANCH}"
+    r = SESSION.get(
+        api_url,
+        headers={"Accept": "application/vnd.github.raw+json", "User-Agent": "Mozilla/5.0"},
+        timeout=30,
+    )
+    r.raise_for_status()
+    return r.text
+
+
+def load_veri_results_for_date(date_str):
+    items = []
+    try:
+        data = json.loads(github_get_text(f"veri/{date_str}.json"))
+    except Exception:
+        return items
+
+    rows = data if isinstance(data, list) else (
+        data.get("maclar") or data.get("sonuclar") or data.get("matches") or []
+    )
+    for mx in rows:
+        if not isinstance(mx, dict):
+            continue
+        if isinstance(mx.get("mds"), dict) and mx["mds"]:
+            iy_s, ms_s = _extract_scores_from_mds(mx)
+        else:
+            iy_s, ms_s = _extract_scores_from_dict(mx)
+        if not iy_s:
+            continue
+        kod = str(mx.get("kod") or mx.get("code") or "").strip()
+        home = str(mx.get("ev") or mx.get("home") or "").strip()
+        away = str(mx.get("dep") or mx.get("away") or "").strip()
+        if not (home and away) and (mx.get("mac") or mx.get("title")):
+            home, away = _split_title(mx.get("mac") or mx.get("title"))
+        items.append({
+            "date": date_str,
+            "code": kod,
+            "home": home,
+            "away": away,
+            "home_n": _norm_team(home),
+            "away_n": _norm_team(away),
+            "flags_h": _team_flags(home),
+            "flags_a": _team_flags(away),
+            "iy": iy_s,
+            "ms": ms_s,
+            "src": f"veri/{date_str}.json",
+        })
+    return items
+
+
+def load_archive_results(target_dates):
+    if not target_dates:
+        return {}
+    by_date = {d: [] for d in target_dates}
+    for i in range(2, 9):
+        try:
+            txt = github_get_text(f"arsiv/veri_{i}.js").strip()
+        except Exception as e:
+            print(f"⚠️ arsiv/veri_{i}.js okunamadı: {e}")
+            continue
+        m = re.search(r"D\.push\((.*)\);\s*$", txt, re.S)
+        if not m:
+            continue
+        try:
+            rows = json.loads("[" + m.group(1) + "]")
+        except Exception:
+            continue
+        for r in rows:
+            if not isinstance(r, list) or len(r) < 10:
+                continue
+            parts = str(r[9] or "").split("|")
+            if len(parts) < 3:
+                continue
+            d_str = parts[0].strip()
+            if d_str not in by_date:
+                continue
+            try:
+                ie, id_, ge, gd = int(r[5]), int(r[6]), int(r[7]), int(r[8])
+            except (TypeError, ValueError):
+                continue
+            home, away = parts[1].strip(), parts[2].strip()
+            by_date[d_str].append({
+                "date": d_str,
+                "code": "",
+                "home": home,
+                "away": away,
+                "home_n": _norm_team(home),
+                "away_n": _norm_team(away),
+                "flags_h": _team_flags(home),
+                "flags_a": _team_flags(away),
+                "iy": f"{ie}-{id_}",
+                "ms": f"{ge}-{gd}",
+                "src": f"arsiv/veri_{i}.js",
+            })
+    return by_date
+
+
+def find_match_result(rec, candidates_by_date):
+    d_str = str(rec.get("Tarih", "")).strip()
+    if not d_str:
+        return None
+    try:
+        base_dt = datetime.strptime(d_str, "%Y-%m-%d").date()
+    except ValueError:
+        base_dt = None
+
+    kod = str(rec.get("Kod", "")).strip()
+    home, away = _split_title(rec.get("Maç", ""))
+    hn, an = _norm_team(home), _norm_team(away)
+    fh, fa = _team_flags(home), _team_flags(away)
+
+    date_order = [d_str]
+    if base_dt:
+        date_order.extend([
+            (base_dt + timedelta(days=1)).strftime("%Y-%m-%d"),
+            (base_dt - timedelta(days=1)).strftime("%Y-%m-%d"),
+        ])
+
+    if kod:
+        for c_date in date_order:
+            for cand in candidates_by_date.get(c_date, []):
+                if cand["code"] and cand["code"] == kod:
+                    return cand
+
+    best, best_score = None, 0.0
+    for c_date in date_order:
+        day_bonus = 0.04 if c_date == d_str else 0.0
+        for cand in candidates_by_date.get(c_date, []):
+            if cand["flags_h"] != fh or cand["flags_a"] != fa:
+                continue
+            sh = _name_sim(hn, cand["home_n"])
+            sa = _name_sim(an, cand["away_n"])
+            if sh < 0.55 or sa < 0.55:
+                continue
+            score = ((sh + sa) / 2.0) + day_bonus
+            if score > best_score:
+                best_score = score
+                best = cand
+        if best and c_date == d_str and best_score >= 0.72:
+            return best
+
+    return best if best_score >= 0.68 else None
+
+
+def load_json_dict(path):
+    if not os.path.exists(path):
+        return {}
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            raw = json.load(f)
+        return raw if isinstance(raw, dict) else {}
+    except Exception as e:
+        print(f"⚠️ {path} okunamadı: {e}")
+        return {}
+
+
+def save_json_atomic(path, payload):
+    parent = os.path.dirname(path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+    os.replace(tmp, path)
+
+
+def save_csv(path, rows):
+    parent = os.path.dirname(path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    if not rows:
+        return
+    base_cols = [
+        "Tarih", "Saat", "Kod", "Maç", "Lig", "Alarm",
+        "Acilis_MS", "Kapanis_MS", "Kapanis_AÜ", "Kapanis_Saat", "Son_Tarama",
+        "M2_n", "M2_Pct", "M4_n", "M4_Pct", "M8_n", "M8_Pct", "M15_n", "M15_Pct",
+        "IY", "MS_Skor", "IY05_Sonuc", "IY05_Geldi", "Sonuc_Kaynak", "Sonuc_Saat",
+    ]
+    extra = sorted({k for r in rows for k in r.keys() if k not in base_cols})
+    cols = base_cols + extra
+    with open(path, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
+        w.writeheader()
+        for r in rows:
+            w.writerow(r)
+
+
+def build_results_html(now_tr, rows, source_info):
+    total = len(rows)
+    finished = [r for r in rows if r.get("IY05_Geldi") in (0, 1)]
+    n_fin = len(finished)
+    hits = sum(1 for r in finished if r.get("IY05_Geldi") == 1)
+
+    alerts_fin = [r for r in finished if r.get("Alarm") == 1]
+    na_fin = len(alerts_fin)
+    ha_hit = sum(1 for r in alerts_fin if r.get("IY05_Geldi") == 1)
+
+    def _safe_json(obj):
+        return (
+            json.dumps(obj, ensure_ascii=False)
+            .replace("</", "<\\/")
+            .replace("\u2028", "\\u2028")
+            .replace("\u2029", "\\u2029")
+        )
+
+    meta = {
+        "updated": now_tr.strftime("%d.%m.%Y %H:%M TR"),
+        "total": total,
+        "finished": n_fin,
+        "pending": total - n_fin,
+        "hits": hits,
+        "miss": n_fin - hits,
+        "pct": round(100.0 * hits / n_fin, 1) if n_fin else 0.0,
+        "alertFin": na_fin,
+        "alertHit": ha_hit,
+        "alertPct": round(100.0 * ha_hit / na_fin, 1) if na_fin else 0.0,
+        "sourceInfo": source_info,
+    }
+
+    ui_rows = [
+        {
+            "date": r.get("Tarih", ""),
+            "time": r.get("Saat", ""),
+            "code": str(r.get("Kod", "")),
+            "match": r.get("Maç", ""),
+            "lig": r.get("Lig", ""),
+            "alarm": int(r.get("Alarm") or 0),
+            "kMs": r.get("Kapanis_MS", ""),
+            "kAu": r.get("Kapanis_AÜ", ""),
+            "m2": f"{r.get('M2_n', 0)} | %{r.get('M2_Pct', 0)}",
+            "m4": f"{r.get('M4_n', 0)} | %{r.get('M4_Pct', 0)}",
+            "m8": f"{r.get('M8_n', 0)} | %{r.get('M8_Pct', 0)}",
+            "iy": r.get("IY", ""),
+            "ms": r.get("MS_Skor", ""),
+            "sonuc": r.get("IY05_Sonuc", ""),
+            "hit": int(r["IY05_Geldi"]) if r.get("IY05_Geldi") in (0, 1) else -1,
+            "src": r.get("Sonuc_Kaynak", ""),
+        }
+        for r in rows
+    ]
+
+    template = """<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İY 0,5 Üst — Sonuç &amp; Başarı Özeti</title>
+<style>
+:root{--bg:#f4f3ef;--card:#fff;--ink:#1d1d1b;--muted:#66645e;--line:#e2dfd7;--acc:#1f6f5c;--accbg:#e4f2ed;--hit:#15803d;--hitbg:#dcfce7;--miss:#991b1b;--missbg:#fee2e2;--warn:#b45309;--warnbg:#fdf2df}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:14px;line-height:1.4}
+.wrap{max-width:1440px;margin:0 auto;padding:14px}
+.hdr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.hdr-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+h1{margin:0;font-size:19px}
+.back{font-size:12.5px;color:var(--acc);text-decoration:none;font-weight:600;border:1px solid #bddfd3;background:var(--accbg);padding:5px 10px;border-radius:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:8px}
+.st{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-variant-numeric:tabular-nums}
+.st span{display:block;font-size:11px;color:var(--muted)}
+.st b{font-size:17px}
+.st.hit{background:var(--hitbg);border-color:#86efac;color:var(--hit)}
+.st.al{background:var(--warnbg);border-color:#f0c987;color:var(--warn)}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;position:sticky;top:0;z-index:10;background:var(--bg);padding:6px 0}
+.ctrl input{flex:1 1 200px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 11px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.tbl-box{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:auto;max-height:76vh}
+table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;background:var(--acc);color:#fff;text-align:left;padding:9px 8px;white-space:nowrap}
+td{padding:8px;border-top:1px solid var(--line);white-space:nowrap;vertical-align:top}
+tr.hit td{background:var(--hitbg)}
+tr.miss td{background:var(--missbg)}
+tr.al td:first-child{border-left:4px solid var(--warn)}
+.cards{display:none;flex-direction:column;gap:9px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.card.hit{background:var(--hitbg);border-color:#86efac}
+.card.miss{background:var(--missbg);border-color:#fca5a5}
+.card.al{border-left:4px solid var(--warn)}
+.ct{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:15px}
+.cm{font-size:12px;color:var(--muted);margin:3px 0 7px}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.b-hit{background:var(--hit);color:#fff}
+.b-miss{background:var(--miss);color:#fff}
+.b-wait{background:var(--warnbg);color:var(--warn)}
+.b-al{background:var(--warn);color:#fff;margin-right:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;font-variant-numeric:tabular-nums}
+@media(max-width:959px){.tbl-box{display:none}.cards{display:flex}.wrap{padding:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <div class="hdr-top">
+      <h1>📈 İY 0,5 Üst — Sonuç &amp; Başarı Özeti</h1>
+      <a class="back" href="./index.html">← Canlı Tarama</a>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="note" id="note"></div>
+  </div>
+  <div class="ctrl">
+    <input id="q" type="search" placeholder="Takım, lig, tarih veya kod ara...">
+    <div class="chips" id="chips">
+      <button class="chip on" data-f="all">Tümü</button>
+      <button class="chip" data-f="hit">Üst Gelen</button>
+      <button class="chip" data-f="miss">0-0 Biten</button>
+      <button class="chip" data-f="alert">Alarm Olan</button>
+      <button class="chip" data-f="wait">Bekleyen</button>
+    </div>
+  </div>
+  <div class="tbl-box"><table><thead><tr>
+    <th>Tarih</th><th>Saat</th><th>Kod</th><th>Maç</th><th>Kapanış MS</th><th>2,5 A/Ü</th>
+    <th>±%2</th><th>±%4</th><th>±%8</th><th>İY</th><th>MS Skor</th><th>İY 0,5</th><th>Kaynak</th>
+  </tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="cards" id="cards"></div>
+</div>
+<script>
+const M = __META__;
+const R = __ROWS__;
+let mode = "all";
+const esc = s => String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+document.getElementById("stats").innerHTML = [
+  ["Toplam Kayıt", M.total, ""],
+  ["Sonuçlanan", M.finished, ""],
+  ["Bekleyen", M.pending, ""],
+  ["Üst | 0-0", M.hits + " | " + M.miss, ""],
+  ["Genel Başarı", M.hits + "/" + M.finished + " (%" + M.pct + ")", M.hits>0?"hit":""],
+  ["Alarm Başarı", M.alertHit + "/" + M.alertFin + " (%" + M.alertPct + ")", M.alertHit>0?"al":""],
+].map(x => '<div class="st '+x[2]+'"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join("");
+document.getElementById("note").textContent = "Son kontrol: " + M.updated + " · " + M.sourceInfo + " · Kapanış oranları maç başlamadan önceki son taramadan kilitlenir.";
+function render(){
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const data = R.filter(r => {
+    if (mode === "hit" && r.hit !== 1) return false;
+    if (mode === "miss" && r.hit !== 0) return false;
+    if (mode === "alert" && r.alarm !== 1) return false;
+    if (mode === "wait" && r.hit !== -1) return false;
+    if (q && (r.match+" "+r.lig+" "+r.code+" "+r.date).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+  document.getElementById("tb").innerHTML = data.length ? data.map(r => {
+    const al = r.alarm ? '<span class="badge b-al">ALARM</span>' : "";
+    const cls = (r.hit===1?"hit ":(r.hit===0?"miss ":"")) + (r.alarm?"al":"");
+    return '<tr class="'+cls+'">' +
+      '<td>'+esc(r.date)+'</td><td>'+esc(r.time)+'</td><td>'+esc(r.code)+'</td>' +
+      '<td><b>'+al+esc(r.match)+'</b></td><td>'+esc(r.kMs)+'</td><td>'+esc(r.kAu)+'</td>' +
+      '<td>'+esc(r.m2)+'</td><td>'+esc(r.m4)+'</td><td>'+esc(r.m8)+'</td>' +
+      '<td>'+esc(r.iy||"–")+'</td><td>'+esc(r.ms||"–")+'</td><td><b>'+esc(r.sonuc||"Bekliyor")+'</b></td>' +
+      '<td>'+esc(r.src||"–")+'</td></tr>';
+  }).join("") : '<tr><td colspan="13" style="text-align:center;padding:24px;color:#666">Kayıt yok.</td></tr>';
+  document.getElementById("cards").innerHTML = data.map(r => {
+    const al = r.alarm ? '<span class="badge b-al">ALARM</span>' : "";
+    const bd = r.hit===1 ? '<span class="badge b-hit">'+esc(r.sonuc)+'</span>' :
+               (r.hit===0 ? '<span class="badge b-miss">'+esc(r.sonuc)+'</span>' : '<span class="badge b-wait">Bekliyor</span>');
+    const cls = (r.hit===1?"hit ":(r.hit===0?"miss ":"")) + (r.alarm?"al":"");
+    return '<div class="card '+cls+'"><div class="ct"><span>'+al+esc(r.match)+'</span>'+bd+'</div>' +
+      '<div class="cm">'+esc(r.date)+' '+esc(r.time)+' · Kod '+esc(r.code)+' · Kapanış: '+esc(r.kMs)+'</div>' +
+      '<div class="grid"><div><b>±%2:</b> '+esc(r.m2)+'</div><div><b>±%4:</b> '+esc(r.m4)+'</div>' +
+      '<div><b>İY/MS:</b> '+esc(r.iy||"–")+' / '+esc(r.ms||"–")+'</div><div><b>Kaynak:</b> '+esc(r.src||"–")+'</div></div></div>';
+  }).join("");
+}
+document.getElementById("q").addEventListener("input", render);
+document.querySelectorAll("#chips .chip").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#chips .chip").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); mode = b.dataset.f; render();
+}));
+render();
+</script>
+</body>
+</html>"""
+    return template.replace("__META__", _safe_json(meta)).replace("__ROWS__", _safe_json(ui_rows))
+
+
+def main():
+    now_tr = datetime.now(TR_TZ)
+    now_str = now_tr.strftime("%Y-%m-%d %H:%M")
+
+    scan_map = load_json_dict(SCAN_LOG_FILE)
+    out_map = load_json_dict(OUT_JSON_FILE)
+
+    for k, rec in scan_map.items():
+        prev = out_map.get(k, {})
+        merged = {**prev, **rec}
+        for keep_k in ("IY", "MS_Skor", "IY05_Sonuc", "IY05_Geldi", "Sonuc_Kaynak", "Sonuc_Saat"):
+            if prev.get(keep_k) not in (None, ""):
+                merged[keep_k] = prev[keep_k]
+        out_map[k] = merged
+
+    cutoff_date = (now_tr.date() - timedelta(days=MAX_LOOKBACK_DAYS)).strftime("%Y-%m-%d")
+    pending_dates = sorted({
+        str(r.get("Tarih", "")).strip()
+        for r in out_map.values()
+        if str(r.get("Tarih", "")).strip() >= cutoff_date
+        and r.get("IY05_Geldi") not in (0, 1)
+    })
+
+    query_dates = set()
+    for d_str in pending_dates:
+        try:
+            dt = datetime.strptime(d_str, "%Y-%m-%d").date()
+            query_dates.update({
+                d_str,
+                (dt + timedelta(days=1)).strftime("%Y-%m-%d"),
+                (dt - timedelta(days=1)).strftime("%Y-%m-%d"),
+            })
+        except ValueError:
+            pass
+    query_dates = sorted(d for d in query_dates if d <= (now_tr.date() + timedelta(days=1)).strftime("%Y-%m-%d"))
+
+    candidates_by_date = {}
+    veri_hits = 0
+    for d_str in query_dates:
+        found = load_veri_results_for_date(d_str)
+        if found:
+            candidates_by_date.setdefault(d_str, []).extend(found)
+            veri_hits += len(found)
+
+    updated = 0
+    for k, rec in out_map.items():
+        if rec.get("IY05_Geldi") in (0, 1):
+            continue
+        if str(rec.get("Tarih", "")).strip() < cutoff_date:
+            continue
+        match = find_match_result(rec, candidates_by_date)
+        if match:
+            sonuc, geldi = _calc_iy05(match["iy"], match["ms"])
+            if sonuc:
+                rec.update({
+                    "IY": match["iy"],
+                    "MS_Skor": match["ms"],
+                    "IY05_Sonuc": sonuc,
+                    "IY05_Geldi": geldi,
+                    "Sonuc_Kaynak": match["src"],
+                    "Sonuc_Saat": now_str,
+                })
+                updated += 1
+
+    still_pending_dates = set()
+    for r in out_map.values():
+        d_str = str(r.get("Tarih", "")).strip()
+        if d_str >= cutoff_date and r.get("IY05_Geldi") not in (0, 1):
+            try:
+                dt = datetime.strptime(d_str, "%Y-%m-%d").date()
+                still_pending_dates.update({
+                    d_str,
+                    (dt + timedelta(days=1)).strftime("%Y-%m-%d"),
+                    (dt - timedelta(days=1)).strftime("%Y-%m-%d"),
+                })
+            except ValueError:
+                pass
+
+    arsiv_hits = 0
+    if USE_ARCHIVE_FALLBACK and still_pending_dates:
+        arsiv_by_date = load_archive_results(still_pending_dates)
+        arsiv_hits = sum(len(v) for v in arsiv_by_date.values())
+        for k, rec in out_map.items():
+            if rec.get("IY05_Geldi") in (0, 1):
+                continue
+            if str(rec.get("Tarih", "")).strip() < cutoff_date:
+                continue
+            match = find_match_result(rec, arsiv_by_date)
+            if match:
+                sonuc, geldi = _calc_iy05(match["iy"], match["ms"])
+                if sonuc:
+                    rec.update({
+                        "IY": match["iy"],
+                        "MS_Skor": match["ms"],
+                        "IY05_Sonuc": sonuc,
+                        "IY05_Geldi": geldi,
+                        "Sonuc_Kaynak": match["src"],
+                        "Sonuc_Saat": now_str,
+                    })
+                    updated += 1
+
+    rows = sorted(
+        out_map.values(),
+        key=lambda r: (str(r.get("Tarih", "")), str(r.get("Saat", "")), str(r.get("Maç", ""))),
+        reverse=True,
+    )
+    save_json_atomic(OUT_JSON_FILE, out_map)
+    save_csv(OUT_CSV_FILE, rows)
+
+    src_info = f"veri JSON skor: {veri_hits} · arsiv skor: {arsiv_hits} · yeni eşleşen: {updated}"
+    html_out = build_results_html(now_tr, rows, src_info)
+    parent = os.path.dirname(RESULTS_HTML_FILE)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    with open(RESULTS_HTML_FILE, "w", encoding="utf-8") as f:
+        f.write(html_out)
+
+    print(f"✅ İY 0,5 sonuç takip tamam: {len(rows)} kayıt | Yeni eşleşen: {updated} | {src_info}")
+
+
+if __name__ == "__main__":
+    main()
