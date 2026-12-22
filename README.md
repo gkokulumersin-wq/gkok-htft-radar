@@ -1,7 +1,7 @@
 # İY 0,5 Üst — Canlı Oran Analiz
 
-Son güncelleme: **23.12.2026 01:39 TR**
+Son güncelleme: **23.12.2026 02:17 TR**
 
-- Taranan maç: **61** | Gösterilen: **50** | Alarm (%2 & %4 > %85): **0**
+- Taranan maç: **60** | Gösterilen: **51** | Alarm (%2 & %4 > %85): **0**
 - Canlı Tablo: `docs/index.html` (GitHub Pages)
 - Sonuç & Başarı Özeti: `docs/sonuclar.html`
