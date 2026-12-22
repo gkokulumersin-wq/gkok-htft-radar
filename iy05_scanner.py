@@ -865,7 +865,7 @@ def main():
             "Kod": item["Kod"],
             "Maç": item["Maç"],
             "Lig": item["Lig"],
-            "Alarm": 1 if (is_alarm or prev_log.get("Alarm") == 1) else 0,
+            "Alarm": 1 if is_alarm else 0,
             "Acilis_MS": prev_log.get("Acilis_MS") or item["MS"],
             "Kapanis_MS": prev_log.get("Kapanis_MS") if started and prev_log.get("Kapanis_MS") else item["MS"],
             "Kapanis_AÜ": prev_log.get("Kapanis_AÜ") if started and prev_log.get("Kapanis_AÜ") else item["2,5 A/Ü"],
