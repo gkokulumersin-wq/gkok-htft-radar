@@ -1,0 +1,60 @@
+name: IY 0.5 Ust Sonuc Takip
+
+on:
+  schedule:
+    - cron: "15 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      max_lookback_days:
+        description: "Geriye dönük kontrol edilecek gün sayısı"
+        type: string
+        default: "14"
+
+concurrency:
+  group: iy05-repo-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  results:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 3.11 kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Paketleri kur
+        run: pip install -r requirements.txt
+
+      - name: Sonuclari cek ve raporla
+        env:
+          PYTHONUNBUFFERED: "1"
+          SOURCE_REPO: "strouch/Oran-analiz"
+          SOURCE_BRANCH: "main"
+          SCAN_LOG_FILE: "data/iy05_tarama_kayit.json"
+          OUT_JSON_FILE: "data/iy05_sonuc_log.json"
+          OUT_CSV_FILE: "data/iy05_sonuc_log.csv"
+          RESULTS_HTML_FILE: "docs/sonuclar.html"
+          USE_ARCHIVE_FALLBACK: "true"
+          MAX_LOOKBACK_DAYS: ${{ github.event_name == 'workflow_dispatch' && inputs.max_lookback_days || '14' }}
+        run: python iy05_sonuc_takip.py
+
+      - name: Sonuc dosyalarini kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in data/iy05_sonuc_log.json data/iy05_sonuc_log.csv docs/sonuclar.html; do
+            [ -f "$f" ] && git add "$f"
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "Update IY 0.5 Ust results & stats"
+            git pull --rebase origin main
+            git push
+          fi
