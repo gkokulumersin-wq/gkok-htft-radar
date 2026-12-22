@@ -8,7 +8,7 @@ on:
       force_send:
         description: "Tüm güncel alarmları zorla gönder"
         type: boolean
-        default: true
+        default: false
       tarih_filtre:
         description: "BUGUN, YARIN, TUMU veya YYYY-MM-DD"
         type: string
