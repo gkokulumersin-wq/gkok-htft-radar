@@ -54,7 +54,7 @@ jobs:
           TARIH_FILTRE: ${{ github.event_name == 'workflow_dispatch' && inputs.tarih_filtre || 'BUGUN' }}
           TOLERANS_YUZDE: ${{ github.event_name == 'workflow_dispatch' && inputs.tolerans_yuzde || '4' }}
           ALARM_MIN_PCT: ${{ github.event_name == 'workflow_dispatch' && inputs.alarm_min_pct || '85' }}
-          MIN_BENZER_MAC: "30"
+          MIN_BENZER_MAC: "10"
           STATE_FILE: "state.json"
           README_FILE: "README.md"
           PAGES_FILE: "docs/index.html"
