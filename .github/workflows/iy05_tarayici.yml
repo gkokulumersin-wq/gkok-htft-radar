@@ -1,0 +1,75 @@
+name: IY 0.5 Ust Telegram Tarayici
+
+on:
+  schedule:
+    - cron: "3,13,23,33,43,53 * * * *"
+  workflow_dispatch:
+    inputs:
+      force_send:
+        description: "Tüm güncel alarmları zorla gönder"
+        type: boolean
+        default: true
+      tarih_filtre:
+        description: "BUGUN, YARIN, TUMU veya YYYY-MM-DD"
+        type: string
+        default: "BUGUN"
+      tolerans_yuzde:
+        description: "Baz marj (2, 4, 8, 15)"
+        type: string
+        default: "4"
+      alarm_min_pct:
+        description: "Telegram alarm eşiği (%2 ve %4 >)"
+        type: string
+        default: "85"
+
+concurrency:
+  group: iy05-repo-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 3.11 kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Paketleri kur
+        run: pip install -r requirements.txt
+
+      - name: IY 0.5 Ust Tarayici calistir
+        env:
+          PYTHONUNBUFFERED: "1"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FORCE_SEND: ${{ github.event_name == 'workflow_dispatch' && inputs.force_send || 'false' }}
+          TARIH_FILTRE: ${{ github.event_name == 'workflow_dispatch' && inputs.tarih_filtre || 'BUGUN' }}
+          TOLERANS_YUZDE: ${{ github.event_name == 'workflow_dispatch' && inputs.tolerans_yuzde || '4' }}
+          ALARM_MIN_PCT: ${{ github.event_name == 'workflow_dispatch' && inputs.alarm_min_pct || '85' }}
+          MIN_BENZER_MAC: "50"
+          STATE_FILE: "state.json"
+          README_FILE: "README.md"
+          PAGES_FILE: "docs/index.html"
+          SCAN_LOG_FILE: "data/iy05_tarama_kayit.json"
+        run: python iy05_scanner.py
+
+      - name: Dosyalari kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in state.json README.md docs/index.html data/iy05_tarama_kayit.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "Update IY 0.5 Ust scan, README & Pages"
+            git pull --rebase origin main
+            git push
+          fi
