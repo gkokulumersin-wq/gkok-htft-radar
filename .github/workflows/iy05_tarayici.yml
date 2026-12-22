@@ -48,8 +48,8 @@ jobs:
       - name: IY 0.5 Ust Tarayici calistir
         env:
           PYTHONUNBUFFERED: "1"
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT }}
           FORCE_SEND: ${{ github.event_name == 'workflow_dispatch' && inputs.force_send || 'false' }}
           TARIH_FILTRE: ${{ github.event_name == 'workflow_dispatch' && inputs.tarih_filtre || 'BUGUN' }}
           TOLERANS_YUZDE: ${{ github.event_name == 'workflow_dispatch' && inputs.tolerans_yuzde || '4' }}
