@@ -226,34 +226,6 @@
       "flags_h": [],
       "flags_a": []
     },
-    "3400685": {
-      "code": "3400685",
-      "home": "Madura Utd",
-      "away": "Persita Tangerang",
-      "title": "Madura Utd - Persita Tangerang",
-      "home_n": "madura utd",
-      "away_n": "persita tangerang",
-      "date": "2026-12-23",
-      "time": "11:30",
-      "lig": "Endonezya 1. Lig",
-      "odds": {
-        "ms1": 2.52,
-        "msx": 2.9,
-        "ms2": 1.97,
-        "a25": 1.74,
-        "u25": 1.48,
-        "kgv": 1.37,
-        "kgy": 1.92,
-        "iy1": 3.0,
-        "iyx": 1.96,
-        "iy2": 2.46
-      },
-      "kaynak": "Nesine",
-      "son_gorulme": "23.12 10:39",
-      "ko_iso": "2026-12-23T11:30:00+03:00",
-      "flags_h": [],
-      "flags_a": []
-    },
     "3400688": {
       "code": "3400688",
       "home": "Persib Bandung",
