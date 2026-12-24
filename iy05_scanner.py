@@ -282,17 +282,30 @@ def github_get_text(path):
 def github_get_json(path):
     return json.loads(github_get_text(path))
 
+def _parse_meta_date(val):
+    m = re.match(r"^(\d{4})[-./](\d{1,2})[-./](\d{1,2})", str(val or "").strip())
+    return (int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
 
-def _archive_row_date_key(r):
+
+def _archive_row_date_key(r, ref_ymd=None):
     if not isinstance(r, list) or len(r) <= 9:
         return (0, 0, 0)
     raw = str(r[9] or "").split("|", 1)[0].strip()
-    m = re.match(r"^(\d{4})[-./](\d{1,2})[-./](\d{1,2})", raw)
+    m = re.match(r"^(\d{4})[-./](\d{1,2})[-./](\d{1,2})$", raw)
     if m:
         return (int(m.group(1)), int(m.group(2)), int(m.group(3)))
-    m = re.match(r"^(\d{1,2})[-./](\d{1,2})[-./](\d{4})", raw)
+    m = re.match(r"^(\d{1,2})[-./](\d{1,2})[-./](\d{4})$", raw)
     if m:
         return (int(m.group(3)), int(m.group(2)), int(m.group(1)))
+    m = re.match(r"^(\d{1,2})[-./](\d{1,2})$", raw)
+    if m:
+        day, month = int(m.group(1)), int(m.group(2))
+        if 1 <= month <= 12 and 1 <= day <= 31:
+            if ref_ymd:
+                ref_y, ref_m, ref_d = ref_ymd
+                year = ref_y if (month, day) <= (ref_m, ref_d) else (ref_y - 1)
+                return (year, month, day)
+            return (0, month, day)
     return (0, 0, 0)
 
 
@@ -308,11 +321,16 @@ def load_archive_fast():
             raise ValueError(f"arsiv/veri_{i}.js formatı okunamadı.")
         rows.extend(json.loads("[" + m.group(1) + "]"))
 
-    first_k = next((_archive_row_date_key(r) for r in rows if _archive_row_date_key(r) != (0, 0, 0)), (0, 0, 0))
-    last_k = next((_archive_row_date_key(r) for r in reversed(rows) if _archive_row_date_key(r) != (0, 0, 0)), (0, 0, 0))
+    now_d = datetime.now(TR_TZ).date()
+    ref_ymd = _parse_meta_date(meta.get("son")) or (now_d.year, now_d.month, now_d.day)
+    if (now_d.year, now_d.month, now_d.day) > ref_ymd:
+        ref_ymd = (now_d.year, now_d.month, now_d.day)
+
+    first_k = next((_archive_row_date_key(r, ref_ymd) for r in rows if _archive_row_date_key(r, ref_ymd) != (0, 0, 0)), (0, 0, 0))
+    last_k = next((_archive_row_date_key(r, ref_ymd) for r in reversed(rows) if _archive_row_date_key(r, ref_ymd) != (0, 0, 0)), (0, 0, 0))
     if first_k != (0, 0, 0) and last_k != (0, 0, 0) and first_k < last_k:
         rows.reverse()
-    rows.sort(key=_archive_row_date_key, reverse=True)
+    rows.sort(key=lambda r: _archive_row_date_key(r, ref_ymd), reverse=True)
 
     if rows:
         ilk = rows[0][9] if isinstance(rows[0], list) and len(rows[0]) > 9 else rows[0]
