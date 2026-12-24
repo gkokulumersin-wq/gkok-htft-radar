@@ -348,7 +348,10 @@ def save_csv(path, rows):
     base_cols = [
         "Tarih", "Saat", "Kod", "Maç", "Lig", "Alarm",
         "Acilis_MS", "Kapanis_MS", "Kapanis_AÜ", "Kapanis_Saat", "Son_Tarama",
-        "M2_n", "M2_Pct", "M4_n", "M4_Pct", "M8_n", "M8_Pct", "M15_n", "M15_Pct",
+        "M2_n", "M2_Pct", "M2_S00",
+        "M4_n", "M4_Pct", "M4_S00",
+        "M8_n", "M8_Pct", "M8_S00",
+        "M15_n", "M15_Pct", "M15_S00",
         "IY", "MS_Skor", "IY05_Sonuc", "IY05_Geldi", "Sonuc_Kaynak", "Sonuc_Saat",
     ]
     extra = sorted({k for r in rows for k in r.keys() if k not in base_cols})
@@ -361,6 +364,25 @@ def save_csv(path, rows):
 
 
 def build_results_html(now_tr, rows, source_info):
+    def _ser_int(val):
+        if val is None or isinstance(val, bool) or val == "":
+            return -1
+        try:
+            return int(val)
+        except (TypeError, ValueError):
+            return -1
+
+    def _fmt_m_cell(r, n_key, p_key, s_key):
+        try:
+            n_int = int(r.get(n_key) or 0)
+        except (TypeError, ValueError):
+            n_int = 0
+        if n_int == 0:
+            return "–"
+        s_val = r.get(s_key)
+        s_str = "–" if s_val in (None, "") else str(s_val)
+        return f"{n_int} | %{r.get(p_key, 0)} | {s_str}"
+
     total = len(rows)
     finished = [r for r in rows if r.get("IY05_Geldi") in (0, 1)]
     n_fin = len(finished)
@@ -369,6 +391,13 @@ def build_results_html(now_tr, rows, source_info):
     alerts_fin = [r for r in finished if r.get("Alarm") == 1]
     na_fin = len(alerts_fin)
     ha_hit = sum(1 for r in alerts_fin if r.get("IY05_Geldi") == 1)
+
+    s0_fin = [r for r in finished if _ser_int(r.get("M4_S00")) == 0]
+    s1_fin = [r for r in finished if _ser_int(r.get("M4_S00")) == 1]
+    s2_fin = [r for r in finished if _ser_int(r.get("M4_S00")) >= 2]
+    s0_hit = sum(1 for r in s0_fin if r.get("IY05_Geldi") == 1)
+    s1_hit = sum(1 for r in s1_fin if r.get("IY05_Geldi") == 1)
+    s2_hit = sum(1 for r in s2_fin if r.get("IY05_Geldi") == 1)
 
     def _safe_json(obj):
         return (
@@ -389,6 +418,9 @@ def build_results_html(now_tr, rows, source_info):
         "alertFin": na_fin,
         "alertHit": ha_hit,
         "alertPct": round(100.0 * ha_hit / na_fin, 1) if na_fin else 0.0,
+        "s0Fin": len(s0_fin), "s0Hit": s0_hit, "s0Pct": round(100.0 * s0_hit / len(s0_fin), 1) if s0_fin else 0.0,
+        "s1Fin": len(s1_fin), "s1Hit": s1_hit, "s1Pct": round(100.0 * s1_hit / len(s1_fin), 1) if s1_fin else 0.0,
+        "s2Fin": len(s2_fin), "s2Hit": s2_hit, "s2Pct": round(100.0 * s2_hit / len(s2_fin), 1) if s2_fin else 0.0,
         "sourceInfo": source_info,
     }
 
@@ -402,9 +434,13 @@ def build_results_html(now_tr, rows, source_info):
             "alarm": int(r.get("Alarm") or 0),
             "kMs": r.get("Kapanis_MS", ""),
             "kAu": r.get("Kapanis_AÜ", ""),
-            "m2": f"{r.get('M2_n', 0)} | %{r.get('M2_Pct', 0)}",
-            "m4": f"{r.get('M4_n', 0)} | %{r.get('M4_Pct', 0)}",
-            "m8": f"{r.get('M8_n', 0)} | %{r.get('M8_Pct', 0)}",
+            "m2": _fmt_m_cell(r, "M2_n", "M2_Pct", "M2_S00"),
+            "m4": _fmt_m_cell(r, "M4_n", "M4_Pct", "M4_S00"),
+            "m8": _fmt_m_cell(r, "M8_n", "M8_Pct", "M8_S00"),
+            "s2": _ser_int(r.get("M2_S00")),
+            "s4": _ser_int(r.get("M4_S00")),
+            "s8": _ser_int(r.get("M8_S00")),
+            "s15": _ser_int(r.get("M15_S00")),
             "iy": r.get("IY", ""),
             "ms": r.get("MS_Skor", ""),
             "sonuc": r.get("IY05_Sonuc", ""),
@@ -460,6 +496,7 @@ tr.al td:first-child{border-left:4px solid var(--warn)}
 .b-miss{background:var(--miss);color:#fff}
 .b-wait{background:var(--warnbg);color:var(--warn)}
 .b-al{background:var(--warn);color:#fff;margin-right:4px}
+.ser-hi{display:inline-block;padding:1px 5px;border-radius:5px;background:#fee2e2;color:#991b1b;font-weight:700}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12px;font-variant-numeric:tabular-nums}
 @media(max-width:959px){.tbl-box{display:none}.cards{display:flex}.wrap{padding:10px}}
 </style>
@@ -481,12 +518,16 @@ tr.al td:first-child{border-left:4px solid var(--warn)}
       <button class="chip" data-f="hit">Üst Gelen</button>
       <button class="chip" data-f="miss">0-0 Biten</button>
       <button class="chip" data-f="alert">Alarm Olan</button>
+      <button class="chip" data-f="ser2">±%4 Seri ≥ 2</button>
       <button class="chip" data-f="wait">Bekleyen</button>
     </div>
   </div>
   <div class="tbl-box"><table><thead><tr>
     <th>Tarih</th><th>Saat</th><th>Kod</th><th>Maç</th><th>Kapanış MS</th><th>2,5 A/Ü</th>
-    <th>±%2</th><th>±%4</th><th>±%8</th><th>İY</th><th>MS Skor</th><th>İY 0,5</th><th>Kaynak</th>
+    <th title="n | İY 0,5 Üst % | En son aralıksız 0-0 sayısı">±%2 (n|%|S)</th>
+    <th title="n | İY 0,5 Üst % | En son aralıksız 0-0 sayısı">±%4 (n|%|S)</th>
+    <th title="n | İY 0,5 Üst % | En son aralıksız 0-0 sayısı">±%8 (n|%|S)</th>
+    <th>İY</th><th>MS Skor</th><th>İY 0,5</th><th>Kaynak</th>
   </tr></thead><tbody id="tb"></tbody></table></div>
   <div class="cards" id="cards"></div>
 </div>
@@ -495,6 +536,15 @@ const M = __META__;
 const R = __ROWS__;
 let mode = "all";
 const esc = s => String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const fmtM = (val, ser) => {
+  if (ser >= 2) {
+    const parts = String(val).split(" | ");
+    if (parts.length === 3) {
+      return esc(parts[0] + " | " + parts[1] + " | ") + '<span class="ser-hi">' + esc(parts[2]) + '</span>';
+    }
+  }
+  return esc(val);
+};
 document.getElementById("stats").innerHTML = [
   ["Toplam Kayıt", M.total, ""],
   ["Sonuçlanan", M.finished, ""],
@@ -503,13 +553,15 @@ document.getElementById("stats").innerHTML = [
   ["Genel Başarı", M.hits + "/" + M.finished + " (%" + M.pct + ")", M.hits>0?"hit":""],
   ["Alarm Başarı", M.alertHit + "/" + M.alertFin + " (%" + M.alertPct + ")", M.alertHit>0?"al":""],
 ].map(x => '<div class="st '+x[2]+'"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join("");
-document.getElementById("note").textContent = "Son kontrol: " + M.updated + " · " + M.sourceInfo + " · Kapanış oranları maç başlamadan önceki son taramadan kilitlenir.";
+const serInfo = "±%4 0-0 Seri (S) — S=0: " + M.s0Hit + "/" + M.s0Fin + " (%" + M.s0Pct + ") · S=1: " + M.s1Hit + "/" + M.s1Fin + " (%" + M.s1Pct + ") · S≥2: " + M.s2Hit + "/" + M.s2Fin + " (%" + M.s2Pct + ")";
+document.getElementById("note").textContent = "Son kontrol: " + M.updated + " · " + M.sourceInfo + " · " + serInfo + " · Kapanış oranları maç başlamadan önceki son taramadan kilitlenir.";
 function render(){
   const q = document.getElementById("q").value.trim().toLowerCase();
   const data = R.filter(r => {
     if (mode === "hit" && r.hit !== 1) return false;
     if (mode === "miss" && r.hit !== 0) return false;
     if (mode === "alert" && r.alarm !== 1) return false;
+    if (mode === "ser2" && r.s4 < 2) return false;
     if (mode === "wait" && r.hit !== -1) return false;
     if (q && (r.match+" "+r.lig+" "+r.code+" "+r.date).toLowerCase().indexOf(q) === -1) return false;
     return true;
@@ -520,7 +572,7 @@ function render(){
     return '<tr class="'+cls+'">' +
       '<td>'+esc(r.date)+'</td><td>'+esc(r.time)+'</td><td>'+esc(r.code)+'</td>' +
       '<td><b>'+al+esc(r.match)+'</b></td><td>'+esc(r.kMs)+'</td><td>'+esc(r.kAu)+'</td>' +
-      '<td>'+esc(r.m2)+'</td><td>'+esc(r.m4)+'</td><td>'+esc(r.m8)+'</td>' +
+      '<td>'+fmtM(r.m2,r.s2)+'</td><td>'+fmtM(r.m4,r.s4)+'</td><td>'+fmtM(r.m8,r.s8)+'</td>' +
       '<td>'+esc(r.iy||"–")+'</td><td>'+esc(r.ms||"–")+'</td><td><b>'+esc(r.sonuc||"Bekliyor")+'</b></td>' +
       '<td>'+esc(r.src||"–")+'</td></tr>';
   }).join("") : '<tr><td colspan="13" style="text-align:center;padding:24px;color:#666">Kayıt yok.</td></tr>';
@@ -531,7 +583,7 @@ function render(){
     const cls = (r.hit===1?"hit ":(r.hit===0?"miss ":"")) + (r.alarm?"al":"");
     return '<div class="card '+cls+'"><div class="ct"><span>'+al+esc(r.match)+'</span>'+bd+'</div>' +
       '<div class="cm">'+esc(r.date)+' '+esc(r.time)+' · Kod '+esc(r.code)+' · Kapanış: '+esc(r.kMs)+'</div>' +
-      '<div class="grid"><div><b>±%2:</b> '+esc(r.m2)+'</div><div><b>±%4:</b> '+esc(r.m4)+'</div>' +
+      '<div class="grid"><div><b>±%2:</b> '+fmtM(r.m2,r.s2)+'</div><div><b>±%4:</b> '+fmtM(r.m4,r.s4)+'</div>' +
       '<div><b>İY/MS:</b> '+esc(r.iy||"–")+' / '+esc(r.ms||"–")+'</div><div><b>Kaynak:</b> '+esc(r.src||"–")+'</div></div></div>';
   }).join("");
 }
