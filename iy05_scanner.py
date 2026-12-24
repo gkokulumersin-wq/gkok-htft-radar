@@ -283,10 +283,17 @@ def github_get_json(path):
     return json.loads(github_get_text(path))
 
 
-def _archive_row_date(r):
-    if isinstance(r, list) and len(r) > 9:
-        return str(r[9] or "").split("|", 1)[0].strip()
-    return ""
+def _archive_row_date_key(r):
+    if not isinstance(r, list) or len(r) <= 9:
+        return (0, 0, 0)
+    raw = str(r[9] or "").split("|", 1)[0].strip()
+    m = re.match(r"^(\d{4})[-./](\d{1,2})[-./](\d{1,2})", raw)
+    if m:
+        return (int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    m = re.match(r"^(\d{1,2})[-./](\d{1,2})[-./](\d{4})", raw)
+    if m:
+        return (int(m.group(3)), int(m.group(2)), int(m.group(1)))
+    return (0, 0, 0)
 
 
 def load_archive_fast():
@@ -300,12 +307,17 @@ def load_archive_fast():
         if not m:
             raise ValueError(f"arsiv/veri_{i}.js formatı okunamadı.")
         rows.extend(json.loads("[" + m.group(1) + "]"))
-    # Araliksiz 0-0 serisi icin en yeni mac en ustte olmali
-    first_d = next((_archive_row_date(r) for r in rows if _archive_row_date(r)), "")
-    last_d = next((_archive_row_date(r) for r in reversed(rows) if _archive_row_date(r)), "")
-    if first_d and last_d and first_d < last_d:
+
+    first_k = next((_archive_row_date_key(r) for r in rows if _archive_row_date_key(r) != (0, 0, 0)), (0, 0, 0))
+    last_k = next((_archive_row_date_key(r) for r in reversed(rows) if _archive_row_date_key(r) != (0, 0, 0)), (0, 0, 0))
+    if first_k != (0, 0, 0) and last_k != (0, 0, 0) and first_k < last_k:
         rows.reverse()
-    rows.sort(key=_archive_row_date, reverse=True)
+    rows.sort(key=_archive_row_date_key, reverse=True)
+
+    if rows:
+        ilk = rows[0][9] if isinstance(rows[0], list) and len(rows[0]) > 9 else rows[0]
+        son = rows[-1][9] if isinstance(rows[-1], list) and len(rows[-1]) > 9 else rows[-1]
+        print(f"📅 Arşiv sıra kontrol ({len(rows)}): en yeni={ilk} | en eski={son}")
     return meta, rows
 
 
