@@ -283,6 +283,12 @@ def github_get_json(path):
     return json.loads(github_get_text(path))
 
 
+def _archive_row_date(r):
+    if isinstance(r, list) and len(r) > 9:
+        return str(r[9] or "").split("|", 1)[0].strip()
+    return ""
+
+
 def load_archive_fast():
     t1 = github_get_text("arsiv/veri_1.js")
     m_meta = re.search(r"const\s+META\s*=\s*(\{.*?\});", t1, re.S)
@@ -294,6 +300,12 @@ def load_archive_fast():
         if not m:
             raise ValueError(f"arsiv/veri_{i}.js formatı okunamadı.")
         rows.extend(json.loads("[" + m.group(1) + "]"))
+    # Araliksiz 0-0 serisi icin en yeni mac en ustte olmali
+    first_d = next((_archive_row_date(r) for r in rows if _archive_row_date(r)), "")
+    last_d = next((_archive_row_date(r) for r in reversed(rows) if _archive_row_date(r)), "")
+    if first_d and last_d and first_d < last_d:
+        rows.reverse()
+    rows.sort(key=_archive_row_date, reverse=True)
     return meta, rows
 
 
@@ -550,7 +562,10 @@ def scan_all_margins(pool, odds_dict, secili_marj=4):
         if v is not None and 1.0 < float(v) < 100.0:
             checks.append((idx, float(v)))
 
-    stats = {m: {"n": 0, "ust": 0, "alt00": 0, "pct": 0.0} for m in MARJLAR}
+    stats = {
+        m: {"n": 0, "ust": 0, "alt00": 0, "pct": 0.0, "ser_00": 0, "ser_bitti": False}
+        for m in MARJLAR
+    }
     if not checks:
         return stats
 
@@ -577,8 +592,11 @@ def scan_all_margins(pool, odds_dict, secili_marj=4):
                 s["n"] += 1
                 if ust:
                     s["ust"] += 1
+                    s["ser_bitti"] = True
                 else:
                     s["alt00"] += 1
+                    if not s["ser_bitti"]:
+                        s["ser_00"] += 1
 
     for m in MARJLAR:
         s = stats[m]
@@ -588,8 +606,8 @@ def scan_all_margins(pool, odds_dict, secili_marj=4):
 
 def _fmt_margin_cell(s):
     if s["n"] == 0:
-        return "0"
-    return f"{s['n']} | %{s['pct']:.1f}".replace(".", ",")
+        return "–"
+    return f"{s['n']} | %{s['pct']:.1f} | {s['ser_00']}".replace(".", ",")
 
 
 def _min_odd_str(pct):
@@ -662,6 +680,10 @@ def build_pages_html(now_tr, archive_meta, kaynak_adi, scanned_cnt, liste, alert
             "m8p": round(x["_stats"][8]["pct"], 1),
             "n2": x["_stats"][2]["n"],
             "n4": x["_stats"][4]["n"],
+            "s2": x["_stats"][2]["ser_00"] if x["_stats"][2]["n"] else -1,
+            "s4": x["_stats"][4]["ser_00"] if x["_stats"][4]["n"] else -1,
+            "s8": x["_stats"][8]["ser_00"] if x["_stats"][8]["n"] else -1,
+            "s15": x["_stats"][15]["ser_00"] if x["_stats"][15]["n"] else -1,
             "alt00": x["0-0 (n)"],
             "minOdd": x["Kırılım"],
             "alarm": int(x["_alarm"]),
@@ -688,6 +710,7 @@ h1{margin:0;font-size:19px}
 .pills{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
 .pill{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
 .pill.al{background:var(--warnbg);border-color:#f0c987;color:var(--warn);font-weight:700}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
 .ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;position:sticky;top:0;z-index:10;background:var(--bg);padding:6px 0}
 .ctrl input{flex:1 1 200px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -700,6 +723,7 @@ td{padding:8px;border-top:1px solid var(--line);white-space:nowrap;vertical-alig
 tr.al td{background:#fff8eb}
 tr.al td:first-child{border-left:4px solid var(--warn)}
 .badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--warn);color:#fff;margin-right:5px}
+.ser-hi{display:inline-block;padding:1px 5px;border-radius:5px;background:#fee2e2;color:#991b1b;font-weight:700}
 .cards{display:none;flex-direction:column;gap:9px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
 .card.al{background:#fff8eb;border-left:4px solid var(--warn)}
@@ -717,18 +741,24 @@ tr.al td:first-child{border-left:4px solid var(--warn)}
       <a class="nav" href="./sonuclar.html">📈 Sonuç &amp; Başarı Özeti →</a>
     </div>
     <div class="pills" id="pills"></div>
+    <div class="note">S = En yeni benzer maçtan geriye doğru ilk İY 0,5 Üst sonucuna kadar aralıksız 0-0 sayısı (0: son benzer maç Üst bitti · ≥2 vurgulu · –: benzer maç yok).</div>
   </div>
   <div class="ctrl">
     <input id="q" type="search" placeholder="Takım, lig veya kod ara...">
     <div class="chips" id="chips">
       <button class="chip on" data-f="all">Tümü</button>
       <button class="chip" data-f="alarm">Alarmlar (%2 &amp; %4 &gt; %85)</button>
+      <button class="chip" data-f="ser2">0-0 Seri ≥ 2 (Seçili)</button>
       <button class="chip" data-f="pre">Başlamamış</button>
     </div>
   </div>
   <div class="tbl-box"><table><thead><tr>
     <th>#</th><th>Tarih/Saat</th><th>Durum</th><th>Kod</th><th>Maç</th><th>Lig</th>
-    <th>MS</th><th>2,5 A/Ü</th><th>±%2 (n|%)</th><th>±%4 (n|%)</th><th>±%8 (n|%)</th><th>±%15 (n|%)</th>
+    <th>MS</th><th>2,5 A/Ü</th>
+    <th title="n | İY 0,5 Üst % | En son aralıksız 0-0 sayısı">±%2 (n|%|S)</th>
+    <th title="n | İY 0,5 Üst % | En son aralıksız 0-0 sayısı">±%4 (n|%|S)</th>
+    <th title="n | İY 0,5 Üst % | En son aralıksız 0-0 sayısı">±%8 (n|%|S)</th>
+    <th title="n | İY 0,5 Üst % | En son aralıksız 0-0 sayısı">±%15 (n|%|S)</th>
     <th>0-0</th><th>Kırılım</th>
   </tr></thead><tbody id="tb"></tbody></table></div>
   <div class="cards" id="cards"></div>
@@ -737,7 +767,17 @@ tr.al td:first-child{border-left:4px solid var(--warn)}
 const M = __META__;
 const R = __ROWS__;
 let mode = "all";
+const selSerKey = M.tol === 2 ? "s2" : (M.tol === 8 ? "s8" : (M.tol === 15 ? "s15" : "s4"));
 const esc = s => String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const fmtM = (val, ser) => {
+  if (ser >= 2) {
+    const parts = String(val).split(" | ");
+    if (parts.length === 3) {
+      return esc(parts[0] + " | " + parts[1] + " | ") + '<span class="ser-hi">' + esc(parts[2]) + '</span>';
+    }
+  }
+  return esc(val);
+};
 document.getElementById("pills").innerHTML = [
   ["Güncelleme: " + M.updated, ""],
   ["Kaynak: " + M.source, ""],
@@ -753,6 +793,7 @@ function render(){
   const q = document.getElementById("q").value.trim().toLowerCase();
   const data = R.filter(r => {
     if (mode === "alarm" && r.alarm !== 1) return false;
+    if (mode === "ser2" && r[selSerKey] < 2) return false;
     if (mode === "pre" && r.started === 1) return false;
     if (q && (r.match+" "+r.lig+" "+r.code).toLowerCase().indexOf(q) === -1) return false;
     return true;
@@ -760,14 +801,14 @@ function render(){
   document.getElementById("tb").innerHTML = data.length ? data.map((r,i) =>
     '<tr class="'+(r.alarm?"al":"")+'"><td>'+(i+1)+'</td><td>'+esc(r.dt)+'</td><td>'+esc(r.durum)+'</td><td>'+esc(r.code)+'</td>' +
     '<td><b>'+(r.alarm?'<span class="badge">ALARM</span>':'')+esc(r.match)+'</b></td><td>'+esc(r.lig||"–")+'</td>' +
-    '<td>'+esc(r.ms)+'</td><td>'+esc(r.au)+'</td><td><b>'+esc(r.m2)+'</b></td><td><b>'+esc(r.m4)+'</b></td>' +
-    '<td>'+esc(r.m8)+'</td><td>'+esc(r.m15)+'</td><td>'+esc(r.alt00)+'</td><td>'+esc(r.minOdd)+'</td></tr>'
+    '<td>'+esc(r.ms)+'</td><td>'+esc(r.au)+'</td><td><b>'+fmtM(r.m2,r.s2)+'</b></td><td><b>'+fmtM(r.m4,r.s4)+'</b></td>' +
+    '<td>'+fmtM(r.m8,r.s8)+'</td><td>'+fmtM(r.m15,r.s15)+'</td><td>'+esc(r.alt00)+'</td><td>'+esc(r.minOdd)+'</td></tr>'
   ).join("") : '<tr><td colspan="14" style="text-align:center;padding:24px;color:#666">Kayıt yok.</td></tr>';
   document.getElementById("cards").innerHTML = data.map(r =>
     '<div class="card '+(r.alarm?"al":"")+'"><div class="ct">'+(r.alarm?'<span class="badge">ALARM</span>':'')+esc(r.match)+'</div>' +
     '<div class="cm">'+esc(r.dt)+' · '+esc(r.durum)+' · Kod '+esc(r.code)+(r.lig?' · '+esc(r.lig):'')+'</div>' +
-    '<div class="grid"><div><b>±%2:</b> '+esc(r.m2)+'</div><div><b>±%4:</b> '+esc(r.m4)+'</div>' +
-    '<div><b>±%8:</b> '+esc(r.m8)+'</div><div><b>±%15:</b> '+esc(r.m15)+'</div>' +
+    '<div class="grid"><div><b>±%2:</b> '+fmtM(r.m2,r.s2)+'</div><div><b>±%4:</b> '+fmtM(r.m4,r.s4)+'</div>' +
+    '<div><b>±%8:</b> '+fmtM(r.m8,r.s8)+'</div><div><b>±%15:</b> '+fmtM(r.m15,r.s15)+'</div>' +
     '<div><b>MS:</b> '+esc(r.ms)+'</div><div><b>Kırılım:</b> '+esc(r.minOdd)+'</div></div></div>'
   ).join("");
 }
@@ -870,10 +911,10 @@ def main():
             "Kapanis_MS": prev_log.get("Kapanis_MS") if started and prev_log.get("Kapanis_MS") else item["MS"],
             "Kapanis_AÜ": prev_log.get("Kapanis_AÜ") if started and prev_log.get("Kapanis_AÜ") else item["2,5 A/Ü"],
             "Kapanis_Saat": prev_log.get("Kapanis_Saat") if started and prev_log.get("Kapanis_Saat") else now_str,
-            "M2_n": s2["n"], "M2_Pct": round(s2["pct"], 1),
-            "M4_n": s4["n"], "M4_Pct": round(s4["pct"], 1),
-            "M8_n": stats[8]["n"], "M8_Pct": round(stats[8]["pct"], 1),
-            "M15_n": stats[15]["n"], "M15_Pct": round(stats[15]["pct"], 1),
+            "M2_n": s2["n"], "M2_Pct": round(s2["pct"], 1), "M2_S00": s2["ser_00"] if s2["n"] else "",
+            "M4_n": s4["n"], "M4_Pct": round(s4["pct"], 1), "M4_S00": s4["ser_00"] if s4["n"] else "",
+            "M8_n": stats[8]["n"], "M8_Pct": round(stats[8]["pct"], 1), "M8_S00": stats[8]["ser_00"] if stats[8]["n"] else "",
+            "M15_n": stats[15]["n"], "M15_Pct": round(stats[15]["pct"], 1), "M15_S00": stats[15]["ser_00"] if stats[15]["n"] else "",
             "Son_Tarama": now_str,
         }
 
