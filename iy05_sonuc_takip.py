@@ -182,24 +182,45 @@ def github_get_text(path):
     r.raise_for_status()
     return r.text
 
-
 def load_veri_results_for_date(date_str):
     items = []
     try:
         data = json.loads(github_get_text(f"veri/{date_str}.json"))
-    except Exception:
+    except Exception as e:
+        print(f"⚠️ veri/{date_str}.json okunamadı: {e}")
         return items
 
     rows = data if isinstance(data, list) else (
         data.get("maclar") or data.get("sonuclar") or data.get("matches") or []
     )
+    dk_counts = {}
+    mds_cnt = 0
+    no_iy_samples = []
+    no_mds_skip = 0
+
     for mx in rows:
         if not isinstance(mx, dict):
             continue
-        if isinstance(mx.get("mds"), dict) and mx["mds"]:
+        mds = mx.get("mds")
+        if isinstance(mds, dict) and mds:
+            mds_cnt += 1
+            d_val = str(mds.get("d") or "").strip().lower()
+            k_val = str(mds.get("kutu") or "").strip().upper()
+            key = f"{d_val}|{k_val}"
+            dk_counts[key] = dk_counts.get(key, 0) + 1
             iy_s, ms_s = _extract_scores_from_mds(mx)
+            if not iy_s and d_val == "post" and len(no_iy_samples) < 3:
+                no_iy_samples.append({
+                    "kod": mx.get("kod"),
+                    "ev": mx.get("ev"),
+                    "mds": mds,
+                    "olay_iy": (mx.get("olay") or {}).get("iy") if isinstance(mx.get("olay"), dict) else None,
+                })
         else:
             iy_s, ms_s = _extract_scores_from_dict(mx)
+            if not iy_s:
+                no_mds_skip += 1
+                continue
         if not iy_s:
             continue
         kod = str(mx.get("kod") or mx.get("code") or "").strip()
@@ -220,8 +241,21 @@ def load_veri_results_for_date(date_str):
             "ms": ms_s,
             "src": f"veri/{date_str}.json",
         })
-    return items
 
+    top_dk = sorted(dk_counts.items(), key=lambda x: x[1], reverse=True)[:8]
+    print(
+        f"📄 veri/{date_str}.json: toplam={len(rows)} | mds={mds_cnt} | "
+        f"skor={len(items)} | mds_yok_atlanan={no_mds_skip} | d|kutu={top_dk}"
+    )
+    if no_iy_samples:
+        print(f"   ↳ post ama IY boş örnekleri ({date_str}): {no_iy_samples}")
+    if mds_cnt > 0 and len(items) == 0:
+        sample_mds = next(
+            (mx.get("mds") for mx in rows if isinstance(mx, dict) and isinstance(mx.get("mds"), dict) and mx["mds"]),
+            None,
+        )
+        print(f"   ↳ skor=0 örnek mds ({date_str}): {sample_mds}")
+    return items
 
 def _parse_meta_date(val):
     m = re.match(r"^(\d{4})[-./](\d{1,2})[-./](\d{1,2})", str(val or "").strip())
