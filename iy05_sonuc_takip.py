@@ -223,10 +223,58 @@ def load_veri_results_for_date(date_str):
     return items
 
 
+def _parse_meta_date(val):
+    m = re.match(r"^(\d{4})[-./](\d{1,2})[-./](\d{1,2})", str(val or "").strip())
+    if not m:
+        return None
+    y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    try:
+        datetime(y, mo, d)
+        return (y, mo, d)
+    except ValueError:
+        return None
+
+
+def _normalize_archive_date(raw_date, ref_ymd):
+    raw = str(raw_date or "").strip()
+    m = re.match(r"^(\d{4})[-./](\d{1,2})[-./](\d{1,2})$", raw)
+    if m:
+        y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    else:
+        m = re.match(r"^(\d{1,2})[-./](\d{1,2})[-./](\d{4})$", raw)
+        if m:
+            d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        else:
+            m = re.match(r"^(\d{1,2})[-./](\d{1,2})$", raw)
+            if not m:
+                return ""
+            d, mo = int(m.group(1)), int(m.group(2))
+            ref_y, ref_m, ref_d = ref_ymd
+            y = ref_y if (mo, d) <= (ref_m, ref_d) else (ref_y - 1)
+    try:
+        datetime(y, mo, d)
+    except ValueError:
+        return ""
+    return f"{y:04d}-{mo:02d}-{d:02d}"
+
+
 def load_archive_results(target_dates):
     if not target_dates:
         return {}
+    now_d = datetime.now(TR_TZ).date()
+    ref_ymd = (now_d.year, now_d.month, now_d.day)
+    try:
+        t1 = github_get_text("arsiv/veri_1.js")
+        m_meta = re.search(r"const\s+META\s*=\s*(\{.*?\});", t1, re.S)
+        meta = json.loads(m_meta.group(1)) if m_meta else {}
+        meta_son = _parse_meta_date(meta.get("son"))
+        if meta_son and meta_son > ref_ymd:
+            ref_ymd = meta_son
+    except Exception as e:
+        print(f"⚠️ arsiv/veri_1.js okunamadı (güncel TR tarihi kullanılacak): {e}")
+
     by_date = {d: [] for d in target_dates}
+    skipped_date = 0
     for i in range(2, 9):
         try:
             txt = github_get_text(f"arsiv/veri_{i}.js").strip()
@@ -246,7 +294,10 @@ def load_archive_results(target_dates):
             parts = str(r[9] or "").split("|")
             if len(parts) < 3:
                 continue
-            d_str = parts[0].strip()
+            d_str = _normalize_archive_date(parts[0], ref_ymd)
+            if not d_str:
+                skipped_date += 1
+                continue
             if d_str not in by_date:
                 continue
             try:
@@ -267,6 +318,12 @@ def load_archive_results(target_dates):
                 "ms": f"{ge}-{gd}",
                 "src": f"arsiv/veri_{i}.js",
             })
+
+    matched_total = sum(len(v) for v in by_date.values())
+    print(
+        f"📅 Arşiv yedek kontrol: ref={ref_ymd[0]:04d}-{ref_ymd[1]:02d}-{ref_ymd[2]:02d} "
+        f"| hedef gün={len(by_date)} | aday maç={matched_total} | atlanan tarih={skipped_date}"
+    )
     return by_date
 
 
