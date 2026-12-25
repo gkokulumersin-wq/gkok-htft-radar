@@ -34,6 +34,7 @@ MTID_IY = 7
 
 GITHUB_REPO = os.getenv("GITHUB_REPO", "strouch/Oran-analiz").strip()
 GITHUB_BRANCH = os.getenv("GITHUB_BRANCH", "main").strip()
+GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
 GITHUB_EKSIK_EKLE = True
 GITHUB_YEDEK = True
 
@@ -49,6 +50,15 @@ TR_TZ = timezone(timedelta(hours=3))
 MARJLAR = [2, 4, 8, 15]
 _TR_MAP = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
 SESSION = requests.Session()
+
+
+def _gh_headers(accept=None):
+    h = {"User-Agent": "Mozilla/5.0"}
+    if accept:
+        h["Accept"] = accept
+    if GITHUB_TOKEN:
+        h["Authorization"] = f"Bearer {GITHUB_TOKEN}"
+    return h
 
 
 def tr_f(v, dec=2):
@@ -259,28 +269,62 @@ def fetch_nesine_bulletin(filter_date="BUGUN"):
 def github_get_text(path):
     raw_url = f"https://raw.githubusercontent.com/{GITHUB_REPO}/{GITHUB_BRANCH}/{path}"
     try:
-        r = SESSION.get(
-            raw_url,
-            params={"t": int(time.time())},
-            headers={"Cache-Control": "no-cache", "User-Agent": "Mozilla/5.0"},
-            timeout=30,
-        )
+        h = _gh_headers()
+        h["Cache-Control"] = "no-cache"
+        r = SESSION.get(raw_url, params={"t": int(time.time())}, headers=h, timeout=30)
         if r.ok:
             return r.text
     except requests.RequestException:
         pass
     api_url = f"https://api.github.com/repos/{GITHUB_REPO}/contents/{path}?ref={GITHUB_BRANCH}"
-    r = SESSION.get(
-        api_url,
-        headers={"Accept": "application/vnd.github.raw+json", "User-Agent": "Mozilla/5.0"},
-        timeout=30,
-    )
+    r = SESSION.get(api_url, headers=_gh_headers("application/vnd.github.raw+json"), timeout=30)
     r.raise_for_status()
     return r.text
 
 
 def github_get_json(path):
     return json.loads(github_get_text(path))
+
+
+def list_archive_files():
+    """arsiv/ altındaki tüm veri_*.js (veri_1.js hariç) dosyalarını sayısal sırayla keşfeder."""
+    api_url = f"https://api.github.com/repos/{GITHUB_REPO}/contents/arsiv?ref={GITHUB_BRANCH}"
+    try:
+        r = SESSION.get(api_url, headers=_gh_headers("application/vnd.github+json"), timeout=30)
+        if r.ok:
+            items = r.json()
+            found = []
+            for it in items:
+                name = str(it.get("name", ""))
+                m = re.match(r"^veri_(\d+)\.js$", name)
+                if m:
+                    num = int(m.group(1))
+                    if num >= 2:
+                        found.append((num, f"arsiv/{name}"))
+            if found:
+                found.sort(key=lambda x: x[0])
+                return [p for _, p in found]
+    except Exception as e:
+        print(f"⚠️ arsiv/ listesi GitHub API'den alınamadı ({e}), dinamik tarama deneniyor...")
+
+    # API başarısız olursa ardışık raw URL taraması (veri_2.js .. 404 görene kadar)
+    paths = []
+    idx = 2
+    max_probe = 100
+    while idx <= max_probe:
+        p = f"arsiv/veri_{idx}.js"
+        raw_url = f"https://raw.githubusercontent.com/{GITHUB_REPO}/{GITHUB_BRANCH}/{p}"
+        try:
+            r = SESSION.head(raw_url, params={"t": int(time.time())}, headers=_gh_headers(), timeout=10)
+            if r.status_code == 404:
+                break
+            if r.ok:
+                paths.append(p)
+        except requests.RequestException:
+            break
+        idx += 1
+    return paths
+
 
 def _parse_meta_date(val):
     m = re.match(r"^(\d{4})[-./](\d{1,2})[-./](\d{1,2})", str(val or "").strip())
@@ -313,13 +357,26 @@ def load_archive_fast():
     t1 = github_get_text("arsiv/veri_1.js")
     m_meta = re.search(r"const\s+META\s*=\s*(\{.*?\});", t1, re.S)
     meta = json.loads(m_meta.group(1)) if m_meta else {}
+
+    archive_paths = list_archive_files()
+    if not archive_paths:
+        raise RuntimeError("arsiv/ altında yüklenecek veri_*.js dosyası bulunamadı.")
+
     rows = []
-    for i in range(2, 9):
-        txt = github_get_text(f"arsiv/veri_{i}.js").strip()
-        m = re.search(r"D\.push\((.*)\);\s*$", txt, re.S)
-        if not m:
-            raise ValueError(f"arsiv/veri_{i}.js formatı okunamadı.")
-        rows.extend(json.loads("[" + m.group(1) + "]"))
+    for path in archive_paths:
+        try:
+            txt = github_get_text(path).strip()
+            m = re.search(r"D\.push\((.*)\);\s*$", txt, re.S)
+            if not m:
+                print(f"⚠️ {path} formatı okunamadı (D.push bloğu eksik veya kesik), atlandı.")
+                continue
+            chunk = json.loads("[" + m.group(1) + "]")
+            if isinstance(chunk, list):
+                rows.extend([r for r in chunk if isinstance(r, list) and len(r) >= 10])
+        except Exception as e:
+            print(f"⚠️ {path} yüklenirken hata: {e}")
+
+    print(f"📂 Yüklenen arşiv dosyaları ({len(archive_paths)}): {archive_paths[0]} … {archive_paths[-1]}")
 
     now_d = datetime.now(TR_TZ).date()
     ref_ymd = _parse_meta_date(meta.get("son")) or (now_d.year, now_d.month, now_d.day)
@@ -346,6 +403,25 @@ def _parse_github_ko_dt(date_str, time_str):
         return None
 
 
+def _safe_extract_odds_from_gh(mx):
+    """Yeni/eski şemalardaki ek.oranlar, diger/radar, bk ve mds/sonuc.skor yapılarıyla güvenli çalışır."""
+    od = {}
+    ek = mx.get("ek") if isinstance(mx.get("ek"), dict) else {}
+    oranlar = ek.get("oranlar") if isinstance(ek.get("oranlar"), list) else []
+    for p in oranlar:
+        if not isinstance(p, dict):
+            continue
+        pz = p.get("pazar")
+        cz = str(p.get("cizgi") or "")
+        for s in (p.get("secenek") or []):
+            if not isinstance(s, dict):
+                continue
+            val = parse_odd(s.get("son"))
+            if val:
+                od[(pz, cz, s.get("ad"))] = val
+    return od
+
+
 def load_github_bulletin_events(filter_date="BUGUN"):
     gunler_obj = github_get_json("veri/gunler.json")
     gunler = gunler_obj.get("gunler", [])
@@ -364,18 +440,18 @@ def load_github_bulletin_events(filter_date="BUGUN"):
     data = github_get_json(f"veri/{secili}.json")
     events = []
     for mx in data.get("maclar", []):
-        od = {}
-        for p in (mx.get("ek") or {}).get("oranlar", []):
-            pz = p.get("pazar")
-            cz = str(p.get("cizgi") or "")
-            for s in p.get("secenek", []):
-                val = parse_odd(s.get("son"))
-                if val:
-                    od[(pz, cz, s.get("ad"))] = val
+        if not isinstance(mx, dict):
+            continue
+        od = _safe_extract_odds_from_gh(mx)
         ms1, msx, ms2 = od.get(("MS", "", "1")), od.get(("MS", "", "X")), od.get(("MS", "", "2"))
         if not (ms1 and msx and ms2):
             continue
         home, away, saat = mx.get("ev", ""), mx.get("dep", ""), mx.get("saat", "")
+        # diger/radar, bk ve mds/sonuc.skor gibi opsiyonel yeni alanlar güvenli okunur
+        diger = mx.get("diger") if isinstance(mx.get("diger"), dict) else {}
+        mds = mx.get("mds") if isinstance(mx.get("mds"), dict) else {}
+        sonuc = mx.get("sonuc") if isinstance(mx.get("sonuc"), dict) else {}
+
         events.append({
             "code": str(mx.get("kod", "")).strip(),
             "home": home,
@@ -389,6 +465,8 @@ def load_github_bulletin_events(filter_date="BUGUN"):
             "time": saat,
             "ko_dt": _parse_github_ko_dt(secili, saat),
             "lig": mx.get("lig", ""),
+            "radar": bool(diger.get("radar") or diger.get("bk")),
+            "sonuc_skor": sonuc.get("skor") or mds.get("skor") or "",
             "odds": {
                 "ms1": ms1, "msx": msx, "ms2": ms2,
                 "a25": od.get(("2,5", "", "Alt")),
@@ -600,13 +678,23 @@ def scan_all_margins(pool, odds_dict, secili_marj=4):
         return stats
 
     for r in pool:
+        if not isinstance(r, list) or len(r) < 7:
+            continue
         max_rel = 0.0
         ok = True
         for idx, v in checks:
-            if len(r) <= idx or r[idx] <= 1.0:
+            if len(r) <= idx:
                 ok = False
                 break
-            rel = abs(r[idx] - v) / v
+            try:
+                rv = float(r[idx])
+            except (TypeError, ValueError):
+                ok = False
+                break
+            if rv <= 1.0:
+                ok = False
+                break
+            rel = abs(rv - v) / v
             if rel > 0.15:
                 ok = False
                 break
@@ -615,7 +703,11 @@ def scan_all_margins(pool, odds_dict, secili_marj=4):
         if not ok:
             continue
 
-        ust = 1 if (r[5] + r[6]) >= 1 else 0
+        try:
+            ust = 1 if (float(r[5]) + float(r[6])) >= 1 else 0
+        except (TypeError, ValueError):
+            continue
+
         for m in MARJLAR:
             if max_rel <= m / 100.0:
                 s = stats[m]
