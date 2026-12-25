@@ -182,52 +182,105 @@ def github_get_text(path):
     r.raise_for_status()
     return r.text
 
-def load_veri_results_for_date(date_str):
-    items = []
-    try:
-        data = json.loads(github_get_text(f"veri/{date_str}.json"))
-    except Exception as e:
-        print(f"⚠️ veri/{date_str}.json okunamadı: {e}")
-        return items
+def load_mackolik_results_for_date(date_str):
+    import gzip
+    import urllib.request
 
-    rows = data if isinstance(data, list) else (
-        data.get("maclar") or data.get("sonuclar") or data.get("matches") or []
+    url = (
+        "https://www.mackolik.com/perform/p0/ajax/components/competition/"
+        f"livescores/json?sports[]=Soccer&matchDate={date_str}"
     )
-    dk_counts = {}
-    mds_cnt = 0
-    no_iy_samples = []
-    no_mds_skip = 0
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": (
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) "
+                "Chrome/159.0.0.0 Safari/537.36"
+            ),
+            "Referer": "https://www.mackolik.com/canli-sonuclar",
+            "Accept": "application/json, text/plain, */*",
+            "Accept-Encoding": "gzip",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            raw = resp.read()
+            enc = str(resp.headers.get("Content-Encoding", "")).lower()
+            if "gzip" in enc or raw[:2] == b"\x1f\x8b":
+                raw = gzip.decompress(raw)
+        payload = json.loads(raw.decode("utf-8"))
+    except Exception as e:
+        print(f"⚠️ Maçkolik ({date_str}) okunamadı (veri JSON'a geçilecek): {e}")
+        return []
 
-    for mx in rows:
+    if not isinstance(payload, dict) or payload.get("status") != "success":
+        print(f"⚠️ Maçkolik ({date_str}) beklenmeyen yanıt status={payload.get('status') if isinstance(payload, dict) else type(payload)}")
+        return []
+
+    matches = (payload.get("data") or {}).get("matches") or {}
+    if not isinstance(matches, dict):
+        print(f"⚠️ Maçkolik ({date_str}) matches dict değil: {type(matches)}")
+        return []
+
+    items = []
+    post_cnt = 0
+    ht_null_iddaa = 0
+    ert_cnt = 0
+
+    for mx in matches.values():
         if not isinstance(mx, dict):
             continue
-        mds = mx.get("mds")
-        if isinstance(mds, dict) and mds:
-            mds_cnt += 1
-            d_val = str(mds.get("d") or "").strip().lower()
-            k_val = str(mds.get("kutu") or "").strip().upper()
-            key = f"{d_val}|{k_val}"
-            dk_counts[key] = dk_counts.get(key, 0) + 1
-            iy_s, ms_s = _extract_scores_from_mds(mx)
-            if not iy_s and d_val == "post" and len(no_iy_samples) < 3:
-                no_iy_samples.append({
-                    "kod": mx.get("kod"),
-                    "ev": mx.get("ev"),
-                    "mds": mds,
-                    "olay_iy": (mx.get("olay") or {}).get("iy") if isinstance(mx.get("olay"), dict) else None,
-                })
-        else:
-            iy_s, ms_s = _extract_scores_from_dict(mx)
-            if not iy_s:
-                no_mds_skip += 1
-                continue
-        if not iy_s:
+        state = str(mx.get("state") or "").strip().lower()
+        substate = str(mx.get("substate") or "").strip().lower()
+        box = str(mx.get("statusBoxContent") or "").strip().upper()
+
+        if substate == "postponed" or box == "ERT":
+            ert_cnt += 1
             continue
-        kod = str(mx.get("kod") or mx.get("code") or "").strip()
-        home = str(mx.get("ev") or mx.get("home") or "").strip()
-        away = str(mx.get("dep") or mx.get("away") or "").strip()
-        if not (home and away) and (mx.get("mac") or mx.get("title")):
-            home, away = _split_title(mx.get("mac") or mx.get("title"))
+        if substate in ("cancelled", "abandoned") or box in ("İPT", "IPT", "YRD"):
+            continue
+        if state != "post":
+            continue
+
+        post_cnt += 1
+        raw_code = mx.get("iddaaCode")
+        kod = str(raw_code).strip() if raw_code not in (None, "", 0) else ""
+
+        score = mx.get("score") or {}
+        ht = score.get("ht") if isinstance(score, dict) else None
+        if not isinstance(ht, dict):
+            if kod:
+                ht_null_iddaa += 1
+            continue
+
+        ht_h, ht_a = ht.get("home"), ht.get("away")
+        if ht_h is None or ht_a is None or str(ht_h).strip() == "" or str(ht_a).strip() == "":
+            if kod:
+                ht_null_iddaa += 1
+            continue
+        try:
+            iy_s = f"{int(ht_h)}-{int(ht_a)}"
+        except (TypeError, ValueError):
+            if kod:
+                ht_null_iddaa += 1
+            continue
+
+        ms_s = ""
+        ms_h, ms_a = score.get("home"), score.get("away")
+        if ms_h is not None and ms_a is not None and str(ms_h).strip() != "" and str(ms_a).strip() != "":
+            try:
+                ms_s = f"{int(ms_h)}-{int(ms_a)}"
+            except (TypeError, ValueError):
+                ms_s = ""
+
+        home = str((mx.get("homeTeam") or {}).get("name") or "").strip()
+        away = str((mx.get("awayTeam") or {}).get("name") or "").strip()
+        if not (home and away) and mx.get("matchName"):
+            parts = str(mx["matchName"]).split(" vs ", 1)
+            if len(parts) == 2:
+                home, away = parts[0].strip(), parts[1].strip()
+
         items.append({
             "date": date_str,
             "code": kod,
@@ -239,24 +292,72 @@ def load_veri_results_for_date(date_str):
             "flags_a": _team_flags(away),
             "iy": iy_s,
             "ms": ms_s,
-            "src": f"veri/{date_str}.json",
+            "src": f"mackolik/{date_str}",
         })
 
-    top_dk = sorted(dk_counts.items(), key=lambda x: x[1], reverse=True)[:8]
+    iddaa_ok = sum(1 for it in items if it["code"])
     print(
-        f"📄 veri/{date_str}.json: toplam={len(rows)} | mds={mds_cnt} | "
-        f"skor={len(items)} | mds_yok_atlanan={no_mds_skip} | d|kutu={top_dk}"
+        f"⚽ Maçkolik ({date_str}): toplam={len(matches)} | biten={post_cnt} | "
+        f"İY skor={len(items)} (iddaa={iddaa_ok}) | iddaa_ht_yok={ht_null_iddaa} | ERT={ert_cnt}"
     )
-    if no_iy_samples:
-        print(f"   ↳ post ama IY boş örnekleri ({date_str}): {no_iy_samples}")
-    if mds_cnt > 0 and len(items) == 0:
-        sample_mds = next(
-            (mx.get("mds") for mx in rows if isinstance(mx, dict) and isinstance(mx.get("mds"), dict) and mx["mds"]),
-            None,
-        )
-        print(f"   ↳ skor=0 örnek mds ({date_str}): {sample_mds}")
     return items
 
+
+def load_veri_results_for_date(date_str):
+    mk_items = load_mackolik_results_for_date(date_str)
+    mk_codes = {it["code"] for it in mk_items if it["code"]}
+    veri_items = []
+
+    try:
+        data = json.loads(github_get_text(f"veri/{date_str}.json"))
+        rows = data if isinstance(data, list) else (
+            data.get("maclar") or data.get("sonuclar") or data.get("matches") or []
+        )
+        for mx in rows:
+            if not isinstance(mx, dict):
+                continue
+            mds = mx.get("mds")
+            if isinstance(mds, dict) and mds:
+                iy_s, ms_s = _extract_scores_from_mds(mx)
+            else:
+                iy_s, ms_s = _extract_scores_from_dict(mx)
+            if not iy_s:
+                continue
+            kod = str(mx.get("kod") or mx.get("code") or "").strip()
+            home = str(mx.get("ev") or mx.get("home") or "").strip()
+            away = str(mx.get("dep") or mx.get("away") or "").strip()
+            if not (home and away) and (mx.get("mac") or mx.get("title")):
+                home, away = _split_title(mx.get("mac") or mx.get("title"))
+            veri_items.append({
+                "date": date_str,
+                "code": kod,
+                "home": home,
+                "away": away,
+                "home_n": _norm_team(home),
+                "away_n": _norm_team(away),
+                "flags_h": _team_flags(home),
+                "flags_a": _team_flags(away),
+                "iy": iy_s,
+                "ms": ms_s,
+                "src": f"veri/{date_str}.json",
+            })
+    except Exception as e:
+        print(f"⚠️ veri/{date_str}.json okunamadı: {e}")
+
+    merged = list(mk_items)
+    added_veri = 0
+    for it in veri_items:
+        if it["code"] and it["code"] in mk_codes:
+            continue
+        merged.append(it)
+        added_veri += 1
+
+    print(
+        f"📄 Birleşik ({date_str}): mackolik={len(mk_items)} + veri_ek={added_veri} "
+        f"(veri_toplam={len(veri_items)}) → {len(merged)}"
+    )
+    return merged
+    
 def _parse_meta_date(val):
     m = re.match(r"^(\d{4})[-./](\d{1,2})[-./](\d{1,2})", str(val or "").strip())
     if not m:
