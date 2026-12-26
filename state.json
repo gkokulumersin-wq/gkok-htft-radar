@@ -1565,7 +1565,7 @@
       },
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "26.12 20:13",
+      "son_gorulme": "26.12 20:52",
       "ko_iso": "2026-12-26T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -1623,7 +1623,7 @@
       },
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "26.12 20:13",
+      "son_gorulme": "26.12 20:52",
       "ko_iso": "2026-12-26T22:45:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -5283,7 +5283,7 @@
       },
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "26.12 20:13",
+      "son_gorulme": "26.12 20:52",
       "ko_iso": "2026-12-26T23:00:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -7460,7 +7460,7 @@
       },
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "26.12 20:13",
+      "son_gorulme": "26.12 20:52",
       "ko_iso": "2026-12-26T23:00:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -7476,20 +7476,20 @@
       "time": "21:00",
       "lig": "Fas Premier Ligi",
       "odds": {
-        "ms1": 6.25,
-        "msx": 3.52,
-        "ms2": 1.24,
-        "a25": 1.38,
-        "u25": 1.91,
-        "kgv": 2.14,
-        "kgy": 1.28,
-        "iy1": 6.75,
-        "iyx": 1.9,
-        "iy2": 1.74
+        "ms1": 6.29,
+        "msx": 3.41,
+        "ms2": 1.26,
+        "a25": 1.32,
+        "u25": 2.03,
+        "kgv": 2.26,
+        "kgy": 1.24,
+        "iy1": 6.93,
+        "iyx": 1.85,
+        "iy2": 1.78
       },
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "26.12 20:13",
+      "son_gorulme": "26.12 20:52",
       "ko_iso": "2026-12-26T21:00:00+03:00",
       "flags_h": [],
       "flags_a": []
