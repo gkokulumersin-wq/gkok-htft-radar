@@ -2156,35 +2156,6 @@
       "flags_h": [],
       "flags_a": []
     },
-    "3499906": {
-      "code": "3499906",
-      "home": "Kashima",
-      "away": "Yokohama",
-      "title": "Kashima - Yokohama",
-      "home_n": "kashima",
-      "away_n": "yokohama",
-      "date": "2026-12-27",
-      "time": "09:05",
-      "lig": "",
-      "odds": {
-        "ms1": 1.49,
-        "msx": 3.23,
-        "ms2": 3.74,
-        "a25": 1.75,
-        "u25": 1.48,
-        "kgv": 1.47,
-        "kgy": 1.77,
-        "iy1": 1.96,
-        "iyx": 2.03,
-        "iy2": 4.12
-      },
-      "ms_ready": true,
-      "kaynak": "Nesine",
-      "son_gorulme": "27.12 08:24",
-      "ko_iso": "2026-12-27T09:05:00+03:00",
-      "flags_h": [],
-      "flags_a": []
-    },
     "3500135": {
       "code": "3500135",
       "home": "WAF Widad Fes",
@@ -2646,7 +2617,7 @@
       },
       "ms_ready": false,
       "kaynak": "Nesine",
-      "son_gorulme": "28.12 20:54",
+      "son_gorulme": "28.12 21:48",
       "ko_iso": "2026-12-28T23:45:00+03:00",
       "flags_h": [],
       "flags_a": []
