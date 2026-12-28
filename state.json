@@ -116,36 +116,6 @@
       "flags_h": [],
       "flags_a": []
     },
-    "3409853": {
-      "code": "3409853",
-      "home": "Melbourne City",
-      "away": "Auckland",
-      "title": "Melbourne City - Auckland",
-      "home_n": "melbourne city",
-      "away_n": "auckland",
-      "date": "2026-12-27",
-      "time": "10:00",
-      "lig": "Avustralya A-Ligi",
-      "odds": {
-        "ms1": 1.76,
-        "msx": 3.12,
-        "ms2": 3.21,
-        "a25": 1.77,
-        "u25": 1.58,
-        "kgv": 1.48,
-        "kgy": 1.9,
-        "iy1": 2.27,
-        "iyx": 2.03,
-        "iy2": 3.7
-      },
-      "ms_ready": true,
-      "kaynak": "Nesine",
-      "son_gorulme": "27.12 09:13",
-      "sonuc_skor": "3-0 (İY 1-0)",
-      "ko_iso": "2026-12-27T10:00:00+03:00",
-      "flags_h": [],
-      "flags_a": []
-    },
     "3409854": {
       "code": "3409854",
       "home": "Adelaide Utd",
@@ -2609,15 +2579,15 @@
         "ms2": 17.15,
         "a25": 2.58,
         "u25": 1.23,
-        "kgv": 2.2,
-        "kgy": 1.34,
+        "kgv": 2.28,
+        "kgy": 1.31,
         "iy1": 1.23,
-        "iyx": 3.11,
-        "iy2": 13.75
+        "iyx": 3.15,
+        "iy2": 14.6
       },
       "ms_ready": false,
       "kaynak": "Nesine",
-      "son_gorulme": "28.12 21:48",
+      "son_gorulme": "28.12 22:35",
       "ko_iso": "2026-12-28T23:45:00+03:00",
       "flags_h": [],
       "flags_a": []
