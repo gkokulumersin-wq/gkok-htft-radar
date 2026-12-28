@@ -19173,7 +19173,7 @@
     "Kapanis_MS": "4,34 / 3,52 / 1,46",
     "Kapanis_AÜ": "1,80 / 1,55",
     "Kapanis_Saat": "2026-12-28 20:54",
-    "Son_Tarama": "2026-12-28 21:48",
+    "Son_Tarama": "2026-12-28 23:20",
     "Secili_Marj": 4,
     "M2_n": 2,
     "M2_Pct": 100.0,
@@ -19189,7 +19189,13 @@
     "M15_S00": 0,
     "Secili_n": 30,
     "Secili_Pct": 73.3,
-    "Secili_S00": 0
+    "Secili_S00": 0,
+    "IY": "0-0",
+    "MS_Skor": "0-2",
+    "IY05_Sonuc": "0-0 ❌",
+    "IY05_Geldi": 0,
+    "Sonuc_Kaynak": "mackolik/2026-12-28",
+    "Sonuc_Saat": "2026-12-28 23:45"
   },
   "2026-12-28_3414321": {
     "Tarih": "2026-12-28",
@@ -19202,7 +19208,7 @@
     "Kapanis_MS": "1,21 / 3,76 / 6,48",
     "Kapanis_AÜ": "1,40 / 1,87",
     "Kapanis_Saat": "2026-12-28 20:54",
-    "Son_Tarama": "2026-12-28 21:48",
+    "Son_Tarama": "2026-12-28 23:20",
     "Secili_Marj": 4,
     "M2_n": 0,
     "M2_Pct": 0.0,
@@ -19218,7 +19224,13 @@
     "M15_S00": 0,
     "Secili_n": 2,
     "Secili_Pct": 50.0,
-    "Secili_S00": 1
+    "Secili_S00": 1,
+    "IY": "1-0",
+    "MS_Skor": "3-0",
+    "IY05_Sonuc": "Üst ✅",
+    "IY05_Geldi": 1,
+    "Sonuc_Kaynak": "mackolik/2026-12-28",
+    "Sonuc_Saat": "2026-12-28 23:45"
   },
   "2026-12-28_3414322": {
     "Tarih": "2026-12-28",
@@ -19231,7 +19243,7 @@
     "Kapanis_MS": "2,23 / 2,54 / 2,47",
     "Kapanis_AÜ": "1,33 / 2,02",
     "Kapanis_Saat": "2026-12-28 20:54",
-    "Son_Tarama": "2026-12-28 21:48",
+    "Son_Tarama": "2026-12-28 23:20",
     "Secili_Marj": 4,
     "M2_n": 6,
     "M2_Pct": 66.7,
@@ -19247,7 +19259,13 @@
     "M15_S00": 0,
     "Secili_n": 58,
     "Secili_Pct": 55.2,
-    "Secili_S00": 0
+    "Secili_S00": 0,
+    "IY": "0-0",
+    "MS_Skor": "0-0",
+    "IY05_Sonuc": "0-0 ❌",
+    "IY05_Geldi": 0,
+    "Sonuc_Kaynak": "mackolik/2026-12-28",
+    "Sonuc_Saat": "2026-12-28 23:45"
   },
   "2026-12-28_3409916": {
     "Tarih": "2026-12-28",
@@ -19260,7 +19278,7 @@
     "Kapanis_MS": "1,89 / 2,81 / 3,17",
     "Kapanis_AÜ": "1,50 / 1,87",
     "Kapanis_Saat": "2026-12-28 20:54",
-    "Son_Tarama": "2026-12-28 21:48",
+    "Son_Tarama": "2026-12-28 23:20",
     "Secili_Marj": 4,
     "M2_n": 1,
     "M2_Pct": 100.0,
@@ -19276,7 +19294,13 @@
     "M15_S00": 0,
     "Secili_n": 47,
     "Secili_Pct": 66.0,
-    "Secili_S00": 0
+    "Secili_S00": 0,
+    "IY": "1-1",
+    "MS_Skor": "1-1",
+    "IY05_Sonuc": "Üst ✅",
+    "IY05_Geldi": 1,
+    "Sonuc_Kaynak": "mackolik/2026-12-28",
+    "Sonuc_Saat": "2026-12-28 23:45"
   },
   "2026-12-28_3409910": {
     "Tarih": "2026-12-28",
@@ -19288,8 +19312,8 @@
     "Acilis_MS": "– / 9,22 / 17,15",
     "Kapanis_MS": "– / 9,22 / 17,15",
     "Kapanis_AÜ": "2,58 / 1,23",
-    "Kapanis_Saat": "2026-12-28 21:48",
-    "Son_Tarama": "2026-12-28 21:48",
+    "Kapanis_Saat": "2026-12-28 23:20",
+    "Son_Tarama": "2026-12-28 23:20",
     "Secili_Marj": 4,
     "M2_n": 0,
     "M2_Pct": 0.0,
