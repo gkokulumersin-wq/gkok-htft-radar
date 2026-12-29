@@ -1,34 +1,5 @@
 {
   "events": {
-    "3409923": {
-      "code": "3409923",
-      "home": "S. Farense",
-      "away": "Portimonense",
-      "title": "S. Farense - Portimonense",
-      "home_n": "s farense",
-      "away_n": "portimonense",
-      "date": "2026-12-27",
-      "time": "23:30",
-      "lig": "Portekiz 2. Lig",
-      "odds": {
-        "ms1": 2.01,
-        "msx": 2.67,
-        "ms2": 2.67,
-        "a25": 1.39,
-        "u25": 1.89,
-        "kgv": 1.65,
-        "kgy": 1.56,
-        "iy1": 2.63,
-        "iyx": 1.76,
-        "iy2": 3.34
-      },
-      "ms_ready": true,
-      "kaynak": "Nesine",
-      "son_gorulme": "27.12 22:54",
-      "ko_iso": "2026-12-27T23:30:00+03:00",
-      "flags_h": [],
-      "flags_a": []
-    },
     "3407061": {
       "code": "3407061",
       "home": "Worcester City",
