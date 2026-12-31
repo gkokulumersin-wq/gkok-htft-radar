@@ -179,35 +179,6 @@
       "flags_h": [],
       "flags_a": []
     },
-    "3416289": {
-      "code": "3416289",
-      "home": "Brisbane R. (K)",
-      "away": "Perth Glory (K)",
-      "title": "Brisbane R. (K) - Perth Glory (K)",
-      "home_n": "brisbane r k",
-      "away_n": "perth glory k",
-      "date": "2026-12-30",
-      "time": "08:50",
-      "lig": "",
-      "odds": {
-        "ms1": 3.41,
-        "msx": 3.06,
-        "ms2": 1.59,
-        "a25": 1.64,
-        "u25": 1.57,
-        "kgv": 1.5,
-        "kgy": 1.72,
-        "iy1": 3.9,
-        "iyx": 1.95,
-        "iy2": 2.09
-      },
-      "ms_ready": true,
-      "kaynak": "Nesine",
-      "son_gorulme": "30.12 08:37",
-      "ko_iso": "2026-12-30T08:50:00+03:00",
-      "flags_h": [],
-      "flags_a": []
-    },
     "3416290": {
       "code": "3416290",
       "home": "El Daklyeh",
@@ -2587,7 +2558,7 @@
       },
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "31.12 20:03",
+      "son_gorulme": "31.12 20:52",
       "ko_iso": "2026-12-31T23:00:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -2616,7 +2587,7 @@
       },
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "31.12 20:03",
+      "son_gorulme": "31.12 20:52",
       "ko_iso": "2026-12-31T23:00:00+03:00",
       "flags_h": [],
       "flags_a": []
@@ -2645,7 +2616,7 @@
       },
       "ms_ready": true,
       "kaynak": "Nesine",
-      "son_gorulme": "31.12 20:03",
+      "son_gorulme": "31.12 20:52",
       "ko_iso": "2026-12-31T23:00:00+03:00",
       "flags_h": [],
       "flags_a": []
