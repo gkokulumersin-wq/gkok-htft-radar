@@ -58,36 +58,6 @@
       "flags_h": [],
       "flags_a": []
     },
-    "3418705": {
-      "code": "3418705",
-      "home": "C. C. Mariners",
-      "away": "Melbourne City",
-      "title": "C. C. Mariners - Melbourne City",
-      "home_n": "c c mariners",
-      "away_n": "melbourne city",
-      "date": "2026-12-31",
-      "time": "11:00",
-      "lig": "Avustralya A-Ligi",
-      "odds": {
-        "ms1": 4.06,
-        "msx": 3.41,
-        "ms2": 1.51,
-        "a25": 1.88,
-        "u25": 1.5,
-        "kgv": 1.49,
-        "kgy": 1.88,
-        "iy1": 4.37,
-        "iyx": 2.14,
-        "iy2": 1.98
-      },
-      "ms_ready": true,
-      "kaynak": "Nesine",
-      "son_gorulme": "31.12 10:53",
-      "sonuc_skor": "2-5 (İY 0-2)",
-      "ko_iso": "2026-12-31T11:00:00+03:00",
-      "flags_h": [],
-      "flags_a": []
-    },
     "3418707": {
       "code": "3418707",
       "home": "AL Ittihad",
