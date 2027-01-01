@@ -1,6 +1,6 @@
 # İY 0,5 Üst — Canlı Oran Analiz
 
-Son güncelleme: **01.01.2027 15:14 TR**
+Son güncelleme: **01.01.2027 16:24 TR**
 
 - Arşiv: **50,548 maç** (2026-01-30 – 2026-12-31)
 - Taranan maç: **59** | Gösterilen: **59** | Alarm: **1** | Yeni TG: **0**
